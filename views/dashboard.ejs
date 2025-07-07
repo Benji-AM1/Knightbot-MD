@@ -1,0 +1,271 @@
+<%- include('partials/header') %> <%# res.locals.user is automatically available %>
+
+<% if (user) { %>
+    <div class="dashboard-header">
+        <h2>Welcome to your Dashboard, <%= user.fullName || user.username %>!</h2>
+        <p>This is your personalized dashboard. Role: <strong><%= user.role %></strong>.</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <% if (user.role === 'student' && studentDashboardData) { %>
+            <div class="dashboard-widget widget-courses">
+                <h3>My Enrolled Courses</h3>
+                <% if (studentDashboardData.enrolledCourses && studentDashboardData.enrolledCourses.length > 0) { %>
+                    <ul>
+                        <% studentDashboardData.enrolledCourses.forEach(course => { %>
+                            <li>
+                                <a href="/lms/student/courses/<%= course._id %>"><%= course.courseName %> (<%= course.courseCode %>)</a>
+                                <% if (course.teacher && course.teacher.fullName) { %>
+                                    <small class="teacher-name"> - <%= course.teacher.fullName %></small>
+                                <% } %>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <p>You are not currently enrolled in any courses.</p>
+                <% } %>
+                 <a href="/lms/student/courses" class="btn btn-small mt-1">View All My Courses</a>
+            </div>
+
+            <div class="dashboard-widget widget-assignments">
+                <h3>Upcoming Assignments</h3>
+                <% if (studentDashboardData.upcomingAssignments && studentDashboardData.upcomingAssignments.length > 0) { %>
+                    <ul>
+                        <% studentDashboardData.upcomingAssignments.forEach(assignment => { %>
+                            <li>
+                                <a href="/lms/student/assignments/<%= assignment._id %>"><%= assignment.title %></a> (<%= assignment.course.courseName %>)
+                                <br>
+                                <%
+                                const dueDate = new Date(assignment.dueDate);
+                                const now = new Date();
+                                const timeDiff = dueDate.getTime() - now.getTime();
+                                const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                                let dueDateClass = 'due-date';
+                                let dueText = `Due: ${dueDate.toLocaleDateString()} ${dueDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+
+                                if (timeDiff < 0) {
+                                    dueDateClass += ' past-due';
+                                    dueText = `PAST DUE: ${dueDate.toLocaleDateString()}`;
+                                } else if (daysDiff <= 2) { // Due in 2 days or less
+                                    dueDateClass += ' due-soon';
+                                    dueText = `DUE SOON (in ${daysDiff} day${daysDiff > 1 ? 's' : ''}): ${dueDate.toLocaleDateString()}`;
+                                } else if (daysDiff <= 7) { // Due in a week
+                                    dueDateClass += ' due-later';
+                                }
+                                %>
+                                <small class="<%= dueDateClass %>"><%= dueText %></small>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <p>No upcoming assignments due soon.</p>
+                <% } %>
+                <a href="/lms/student/assignments" class="btn btn-small mt-1">View All Assignments</a>
+            </div>
+
+            <div class="dashboard-widget widget-announcements">
+                <h3>Recent Announcements</h3>
+                <% if (studentDashboardData.announcements && studentDashboardData.announcements.length > 0) { %>
+                    <ul>
+                        <% studentDashboardData.announcements.forEach(ann => { %>
+                            <li>
+                                <strong><%= ann.title %></strong>
+                                <% if (ann.course && ann.course.courseName) { %>
+                                    <small>(<%= ann.course.courseName %>)</small>
+                                <% } else { %>
+                                     <small>(General)</small>
+                                <% } %>
+                                <p class="announcement-content"><%= ann.content.substring(0, 100) %><% if (ann.content.length > 100) { %>...<% } %></p>
+                                <small class="author-date">By <%= ann.author ? ann.author.fullName : 'Admin' %> on <%= new Date(ann.publishDate).toLocaleDateString() %></small>
+                                <!-- Add a link to view full announcement if a dedicated page exists -->
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <p>No recent announcements.</p>
+                <% } %>
+                 <a href="/announcements" class="btn btn-small mt-1">View All Announcements</a>
+            </div>
+
+            <div class="dashboard-widget widget-grades">
+                <h3>My Grades</h3>
+                <p>View your academic performance and feedback.</p>
+                <a href="/lms/student/grades" class="btn btn-small">View Grades</a>
+            </div>
+
+        <% } else if (user.role === 'teacher' && teacherDashboardData) { %>
+            <div class="dashboard-widget widget-my-courses">
+                <h3>My Taught Courses</h3>
+                 <% if (teacherDashboardData.taughtCourses && teacherDashboardData.taughtCourses.length > 0) { %>
+                    <ul>
+                        <% teacherDashboardData.taughtCourses.forEach(course => { %>
+                            <li><a href="/lms/teacher/courses/<%= course._id %>"><%= course.courseName %> (<%= course.courseCode %>)</a></li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <p>You are not currently teaching any courses.</p>
+                <% } %>
+                <a href="/lms/teacher/courses" class="btn btn-small mt-1">Manage My Courses</a>
+            </div>
+             <div class="dashboard-widget widget-recent-submissions">
+                <h3>Recent Submissions (Needs Grading)</h3>
+                <% if (teacherDashboardData.recentSubmissions && teacherDashboardData.recentSubmissions.length > 0) { %>
+                    <ul>
+                        <% teacherDashboardData.recentSubmissions.forEach(sub => { %>
+                            <li>
+                                <a href="/lms/teacher/submissions/<%= sub._id %>">
+                                    <%= sub.student.fullName || sub.student.username %> - <%= sub.assignment.title %>
+                                </a>
+                                <small>(<%= sub.assignment.course.courseCode %>) - Submitted: <%= new Date(sub.submittedAt).toLocaleDateString() %></small>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <p>No recent submissions requiring grading.</p>
+                <% } %>
+                <!-- Link to a general submissions overview page could go here -->
+            </div>
+             <div class="dashboard-widget widget-teacher-announcements">
+                <h3>My Announcements</h3>
+                 <% if (teacherDashboardData.announcements && teacherDashboardData.announcements.length > 0) { %>
+                    <ul>
+                        <% teacherDashboardData.announcements.forEach(ann => { %>
+                             <li>
+                                <strong><%= ann.title %></strong>
+                                <p class="announcement-content"><%= ann.content.substring(0, 70) %><% if (ann.content.length > 70) { %>...<% } %></p>
+                                <small>Published: <%= new Date(ann.publishDate).toLocaleDateString() %></small>
+                                <!-- Link to edit/view announcement -->
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <p>You have not made any announcements recently.</p>
+                <% } %>
+                <a href="/lms/teacher/announcements/new" class="btn btn-small mt-1">Create New Announcement</a>
+                <a href="/lms/teacher/announcements" class="btn btn-small btn-secondary mt-1" style="margin-left:5px;">View All My Announcements</a>
+            </div>
+
+        <% } else if (user.role === 'admin' && adminDashboardData) { %>
+            <div class="dashboard-widget widget-stats">
+                <h3>Site Statistics</h3>
+                <p><strong>Total Users:</strong> <%= adminDashboardData.userCount %></p>
+                <p><strong>Total Courses:</strong> <%= adminDashboardData.courseCount %></p>
+                <p><strong>Teachers:</strong> <%= adminDashboardData.teacherCount %></p>
+                <p><strong>Students:</strong> <%= adminDashboardData.studentCount %></p>
+            </div>
+            <div class="dashboard-widget widget-manage-users">
+                <h3>User Management</h3>
+                <p>View, create, edit, and manage all user accounts.</p>
+                <a href="/admin/users" class="btn btn-small">Manage Users</a>
+            </div>
+            <div class="dashboard-widget widget-manage-courses">
+                <h3>Course Management</h3>
+                <p>Create new courses, assign teachers, and oversee course structures.</p>
+                <a href="/admin/courses" class="btn btn-small">Manage Courses</a>
+            </div>
+             <div class="dashboard-widget widget-recent-users">
+                <h3>Recently Joined Users</h3>
+                <% if (adminDashboardData.recentUsers && adminDashboardData.recentUsers.length > 0) { %>
+                    <ul>
+                        <% adminDashboardData.recentUsers.forEach(u => { %>
+                            <li>
+                                <%= u.username %> (<%= u.role %>)
+                                <small>- Joined: <%= new Date(u.dateJoined).toLocaleDateString() %></small>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <p>No recent user registrations.</p>
+                <% } %>
+            </div>
+            <div class="dashboard-widget widget-site-settings">
+                <h3>Site Settings</h3>
+                <p>Manage global configurations and system parameters.</p>
+                <a href="/admin/settings" class="btn btn-small btn-secondary">Go to Settings</a> <%# Placeholder %>
+            </div>
+        <% } %>
+
+        <div class="widget">
+            <h3>Profile</h3>
+            <p>View and update your profile information.</p>
+            <a href="/profile" class="btn">My Profile</a>
+        </div>
+    </div>
+
+    <form action="/auth/logout" method="POST" style="margin-top: 20px;">
+        <button type="submit" class="btn btn-secondary">Logout</button>
+    </form>
+
+<% } else { %>
+    <p>You are not logged in. Please <a href="/login">login</a> to access the dashboard.</p>
+<% } %>
+
+<style>
+    .dashboard-header {
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+        border-bottom: 2px solid var(--gold);
+    }
+    .dashboard-header h2 {
+        margin-top:0;
+        color: var(--navy);
+    }
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Adjusted minmax */
+        gap: 25px; /* Increased gap */
+        margin-top: 20px;
+    }
+    .dashboard-widget {
+        background-color: var(--light-gray);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05); /* Slightly more shadow */
+        border-left: 5px solid var(--navy);
+    }
+    .dashboard-widget h3 {
+        margin-top: 0;
+        color: var(--navy);
+        font-size: 1.4em; /* Slightly larger widget titles */
+        margin-bottom: 15px;
+    }
+    .dashboard-widget ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    .dashboard-widget ul li {
+        padding: 8px 0;
+        border-bottom: 1px dotted #ccc;
+    }
+    .dashboard-widget ul li:last-child {
+        border-bottom: none;
+    }
+    .dashboard-widget ul li a {
+        color: var(--accent-blue);
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .dashboard-widget ul li a:hover {
+        text-decoration: underline;
+    }
+    .teacher-name, .due-date, .author-date {
+        font-size: 0.85em;
+        color: #555;
+    }
+    .due-date { font-weight: bold; }
+    .due-date.due-soon { color: #e67e22; } /* Orange for due soon */
+    .due-date.past-due { color: #c0392b; text-decoration: line-through; } /* Red and strikethrough for past due */
+    .due-date.due-later { color: #27ae60; } /* Green for due later */
+
+    .announcement-content {
+        font-size: 0.95em;
+        margin: 5px 0;
+        color: #333;
+    }
+    .btn-small { /* For buttons within widgets if needed */
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+</style>
+
+<%- include('partials/footer') %>

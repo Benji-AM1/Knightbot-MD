@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<p>Discover the comprehensive academic programs offered at SchoolName. We cater to a diverse range of learning needs.</p>
+
+<section id="programs">
+    <h2>Our Programs</h2>
+    <div class="program-category">
+        <h3>Primary School</h3>
+        <p>Details about the primary school curriculum, subjects, and learning approach.</p>
+        <ul>
+            <li>Grade 1 - Grade 5</li>
+            <li>Core subjects: English, Mathematics, Science, Social Studies</li>
+            <li>Extracurricular: Arts, Music, Physical Education</li>
+        </ul>
+    </div>
+    <div class="program-category">
+        <h3>Middle School</h3>
+        <p>Details about the middle school curriculum, preparing students for higher challenges.</p>
+        <ul>
+            <li>Grade 6 - Grade 8</li>
+            <li>Advanced subjects, introduction to specialized fields</li>
+            <li>Focus on project-based learning and critical thinking</li>
+        </ul>
+    </div>
+    <div class="program-category">
+        <h3>High School</h3>
+        <p>Details about the high school curriculum, college preparation, and specialized tracks.</p>
+        <ul>
+            <li>Grade 9 - Grade 12</li>
+            <li>Streams: Science, Commerce, Arts</li>
+            <li>Advanced Placement (AP) courses available</li>
+            <li>College counseling and career guidance</li>
+        </ul>
+    </div>
+</section>
+
+<style>
+#programs h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+.program-category {
+    background-color: var(--light-gray);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--navy);
+}
+.program-category h3 {
+    margin-top: 0;
+    color: var(--navy);
+}
+.program-category ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+.program-category ul li {
+    margin-bottom: 5px;
+}
+</style>
+
+<%- include('partials/footer') %>

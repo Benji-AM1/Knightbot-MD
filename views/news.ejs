@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+
+<p>Stay updated with the latest news, events, and announcements from SchoolName.</p>
+
+<section id="latest-news">
+    <h2>Latest News</h2>
+    <article class="news-item">
+        <h3>Annual Sports Day - A Resounding Success!</h3>
+        <p class="news-date">Published on: October 25, 2023</p>
+        <p>Our Annual Sports Day was held last week, filled with exciting competitions and great sportsmanship. Students from all grades participated enthusiastically. <a href="#">Read more...</a></p>
+    </article>
+    <article class="news-item">
+        <h3>Science Fair Winners Announced</h3>
+        <p class="news-date">Published on: October 18, 2023</p>
+        <p>The results for this year's Science Fair are out! Congratulations to all participants and winners for their innovative projects. <a href="#">View projects...</a></p>
+    </article>
+    <article class="news-item">
+        <h3>Parent-Teacher Meetings Scheduled</h3>
+        <p class="news-date">Published on: October 10, 2023</p>
+        <p>Parent-Teacher meetings for the current semester will be held from November 5th to November 10th. Please check the schedule and book your slots. <a href="#">Details here...</a></p>
+    </article>
+</section>
+
+<section id="upcoming-events">
+    <h2>Upcoming Events</h2>
+    <ul class="event-list">
+        <li><strong>November 15, 2023:</strong> Inter-School Debate Competition</li>
+        <li><strong>December 5, 2023:</strong> Winter Carnival</li>
+        <li><strong>December 20, 2023:</strong> Annual Day Celebrations</li>
+    </ul>
+</section>
+
+<style>
+#latest-news h2, #upcoming-events h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+.news-item {
+    background-color: var(--light-gray);
+    padding: 15px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--navy);
+}
+.news-item h3 {
+    margin-top: 0;
+    color: var(--navy);
+}
+.news-date {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 10px;
+}
+.news-item a {
+    color: var(--navy);
+    font-weight: bold;
+}
+.event-list {
+    list-style: none;
+    padding-left: 0;
+}
+.event-list li {
+    background-color: #eef;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-left: 5px solid var(--gold);
+}
+.event-list strong {
+    color: var(--navy);
+}
+</style>
+
+<%- include('partials/footer') %>

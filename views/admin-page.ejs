@@ -1,0 +1,60 @@
+<%- include('partials/header') %> <%# res.locals.user is automatically available %>
+
+<% if (user && user.role === 'admin') { %>
+    <h2>Administrator Area</h2>
+    <p>Welcome to the Admin Control Panel, <%= user.username %>.</p>
+    <p>This area is restricted to users with the 'admin' role.</p>
+
+    <div class="admin-actions">
+        <div class="action-item">
+            <h3>User Management</h3>
+            <p>View, create, edit, and delete user accounts.</p>
+            <a href="/admin/users" class="btn">Manage Users</a>
+        </div>
+        <div class="action-item">
+            <h3>Course Management</h3>
+            <p>Oversee all courses, assign teachers, and manage enrollments.</p>
+            <a href="/admin/courses" class="btn">Manage Courses</a>
+        </div>
+        <div class="action-item">
+            <h3>Site Settings</h3>
+            <p>Configure global settings for the school website and LMS.</p>
+            <a href="/admin/settings" class="btn">Site Settings</a>
+        </div>
+        <div class="action-item">
+            <h3>View System Logs</h3>
+            <p>Access system logs for monitoring and troubleshooting.</p>
+            <a href="/admin/logs" class="btn btn-secondary">View Logs</a>
+        </div>
+    </div>
+
+<% } else { %>
+    <%# This part should ideally not be reached if 'authorize' middleware is working correctly %>
+    <%# The authorize middleware would render views/unauthorized.ejs %>
+    <p>You are not authorized to view this page. If you are an administrator, please <a href="/login">login</a> with your admin credentials.</p>
+<% } %>
+
+<style>
+    .admin-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+    .action-item {
+        background-color: var(--light-gray);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        border-left: 5px solid var(--navy);
+    }
+    .action-item h3 {
+        margin-top: 0;
+        color: var(--navy);
+    }
+    .action-item .btn {
+        margin-top: 10px;
+    }
+</style>
+
+<%- include('partials/footer') %>

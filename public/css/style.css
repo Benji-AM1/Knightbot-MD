@@ -1,0 +1,327 @@
+/* General Body Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4; /* Light Gray */
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+    padding: 0 20px;
+}
+
+/* School Color Palette */
+:root {
+    --navy: #001f3f;
+    --white: #ffffff;
+    --gold: #ffd700;
+    --light-gray: #f4f4f4; /* For backgrounds */
+    --dark-gray: #333333; /* For text */
+    --accent-blue: #007bff; /* For links or secondary buttons if needed */
+}
+
+/* Header Styles */
+header {
+    background: var(--navy);
+    color: var(--white);
+    padding-top: 20px; /* Adjusted padding */
+    padding-bottom: 10px; /* Added padding for bottom */
+    min-height: 70px;
+    border-bottom: var(--gold) 5px solid; /* Thicker gold line */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    overflow: auto; /* Clearfix for floated elements */
+}
+
+header a {
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+header ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    float: right; /* Align nav to the right */
+}
+
+header #logo {
+    float: left;
+    font-size: 28px; /* Larger logo text */
+    font-weight: bold;
+    margin-top: 5px; /* Align with nav items better */
+    color: var(--white); /* Ensure logo is white */
+}
+header #logo span { /* For a potential gold part of the logo */
+    color: var(--gold);
+}
+
+
+header nav {
+    margin-top: 10px; /* Align nav items vertically */
+}
+
+header li {
+    display: inline;
+    padding: 0 15px; /* Adjusted padding */
+}
+
+header a:hover, header .active a { /* Style for active page and hover */
+    color: var(--gold);
+    font-weight: bold;
+}
+
+header nav ul li.active a { /* Style for the active navigation link */
+    color: var(--gold);
+    font-weight: bold;
+    /* text-decoration: underline; */ /* Optional: underline or other distinct styling */
+    /* border-bottom: 2px solid var(--gold); */ /* Optional: border indication */
+}
+header nav ul li.active a:hover { /* Keep active style on hover */
+    color: var(--gold);
+}
+
+
+/* Main Content Area */
+.main-content {
+    padding: 30px 20px; /* More padding */
+    background: var(--white);
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 0 15px rgba(0,0,0,0.05); /* Subtle shadow */
+    overflow: auto; /* Clearfix for internal floats */
+}
+
+.main-content > h1:first-child, .page-title { /* Targets the h1 for page titles */
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 10px;
+    margin-bottom: 25px; /* More space after title */
+    margin-top:0; /* Remove default top margin for h1 if it's the first element */
+}
+
+
+/* Footer Styles */
+footer {
+    padding: 30px 20px; /* More padding */
+    margin-top: 30px;
+    color: var(--white);
+    background-color: var(--navy);
+    text-align: center;
+    border-top: var(--gold) 5px solid; /* Thicker gold line */
+}
+footer p {
+    margin: 5px 0;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 12px 25px; /* Larger buttons */
+    text-decoration: none;
+    border-radius: 5px;
+    border: 2px solid var(--navy); /* Border for definition */
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+}
+
+.btn-secondary {
+    background-color: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+}
+.btn-secondary:hover {
+    background-color: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+
+/* Forms - Basic Styling (can be expanded) */
+form div {
+    margin-bottom: 15px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="date"],
+form input[type="number"],
+form textarea,
+form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for padding not to expand width */
+    transition: border-color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus,
+form input[type="date"]:focus,
+form input[type="number"]:focus,
+form textarea:focus,
+form select:focus {
+    border-color: var(--gold);
+    outline: none; /* Remove default focus outline */
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.5); /* Gold shadow on focus */
+}
+
+
+form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Responsive Design Adjustments */
+@media(max-width: 768px){
+    header {
+        padding-top: 15px;
+    }
+    header #logo {
+        float: none;
+        text-align: center;
+        margin-bottom:10px; /* Space between logo and nav items */
+        font-size: 24px; /* Slightly smaller logo for mobile */
+     }
+    header nav,
+    header nav ul {
+        float: none;
+        text-align: center;
+        width: 100%;
+    }
+    header nav ul {
+        margin-top: 0; /* Reset margin top if logo is centered */
+    }
+    header nav li {
+        padding: 8px 0; /* Adjust padding for stacked nav items */
+        display: block;
+        border-bottom: 1px solid rgba(255,255,255,0.1); /* Separator for stacked items */
+    }
+    header nav li:last-child {
+        border-bottom: none;
+    }
+    .container {
+        width: 95%;
+        padding: 0 10px;
+    }
+    .main-content > h1:first-child, .page-title {
+        font-size: 1.8em;
+    }
+    /* Adjust .main-content padding for smaller screens */
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 15px;
+    }
+}
+
+@media(max-width: 480px){
+    header #logo {
+        font-size: 22px;
+    }
+    header a {
+        font-size: 14px;
+    }
+    .main-content > h1:first-child, .page-title {
+        font-size: 1.6em;
+    }
+     form input[type="text"],
+    form input[type="email"],
+    form input[type="password"],
+    form input[type="date"],
+    form input[type="number"],
+    form textarea,
+    form select {
+        padding: 8px;
+    }
+}
+
+
+/* Utility Classes */
+.text-center {
+    text-align: center;
+}
+.mt-1 { margin-top: 1rem !important; }
+.mt-2 { margin-top: 2rem !important; }
+.mb-1 { margin-bottom: 1rem !important; }
+.mb-2 { margin-bottom: 2rem !important; }
+
+/* Accessibility: Focus visible for keyboard navigation */
+*:focus-visible {
+  outline: 3px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Alert Messages */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 5px; /* Consistent with .btn */
+    text-align: center;
+    font-weight: bold;
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.alert-info {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+}
+
+.alert-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+}
+
+
+/*
+  The EJS partial views/partials/header.ejs contains an inline <style> block.
+  Most of those styles are now covered by this global style.css.
+  It is recommended to remove the duplicated styles from header.ejs to avoid conflicts and keep CSS centralized.
+  The :root variables and basic body/container styles in header.ejs are fine if they help rendering before this sheet loads,
+  but ideally, all styling should be linked via this external stylesheet.
+*/

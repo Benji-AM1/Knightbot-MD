@@ -1,0 +1,92 @@
+<%- include('partials/header') %>
+
+<section id="login-form-section">
+    <h2>Login to Your Account</h2>
+    <p>Access the Student or Teacher Portal.</p>
+    <form id="login-form" action="/auth/login" method="POST"> <!-- Action will be updated with auth routes -->
+        <div>
+            <label for="username">Username/Email:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div>
+            <label for="role">Login as:</label>
+            <select id="role" name="role">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+        <button type="submit" class="btn">Login</button>
+    </form>
+    <p style="margin-top: 15px;">Don't have an account? <a href="/register">Register here</a>.</p> <!-- Registration page to be created -->
+</section>
+
+<style>
+#login-form-section h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+#login-form-section p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+#login-form {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--light-gray);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+#login-form div {
+    margin-bottom: 15px;
+}
+#login-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--navy);
+}
+#login-form input[type="text"],
+#login-form input[type="password"],
+#login-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.btn {
+    display: block; /* Make button full width */
+    width: 100%;
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+}
+.btn:hover {
+    background-color: var(--gold);
+    color: var(--navy);
+}
+#login-form-section a {
+    color: var(--navy);
+    font-weight: bold;
+}
+#login-form-section a:hover {
+    color: var(--gold);
+}
+</style>
+
+<%- include('partials/footer') %>

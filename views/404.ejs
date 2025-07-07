@@ -1,0 +1,14 @@
+<%- include('partials/header', { user: typeof user !== 'undefined' ? user : null }) %>
+
+<div style="text-align: center; padding: 40px 0;">
+    <h1 style="font-size: 5em; color: var(--navy);">404</h1>
+    <h2>Oops! Page Not Found.</h2>
+    <p>We're sorry, but the page you were looking for doesn't exist.</p>
+    <p>You might have mistyped the address, or the page may have moved.</p>
+    <a href="/" class="btn" style="margin-top: 20px;">Go to Homepage</a>
+    <% if (user) { %>
+        <a href="/dashboard" class="btn btn-secondary" style="margin-top: 20px; margin-left: 10px;">Go to Dashboard</a>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

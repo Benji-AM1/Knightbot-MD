@@ -1,0 +1,158 @@
+<%- include('../partials/header') %>
+
+<div class="admin-form-container">
+    <div class="page-header">
+        <h1><%= courseToEdit ? 'Edit Course' : 'Create New Course' %></h1>
+        <a href="/admin/courses" class="btn btn-secondary btn-small">Back to Courses List</a>
+    </div>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <form method="POST"
+          action="<%= courseToEdit ? `/admin/courses/${courseToEdit._id}` : '/admin/courses' %>"
+          class="styled-form admin-styled-form">
+
+        <% if (typeof csrfToken !== 'undefined' && csrfToken) { %>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% } %>
+
+        <fieldset>
+            <legend>Course Information</legend>
+            <div class="form-group">
+                <label for="courseCode">Course Code:</label>
+                <input type="text" id="courseCode" name="courseCode" class="form-control"
+                       value="<%= courseToEdit ? courseToEdit.courseCode : (locals.courseToEdit && locals.courseToEdit.courseCode ? locals.courseToEdit.courseCode : '') %>" required>
+                <small>E.g., MATH101, CS202</small>
+            </div>
+            <div class="form-group">
+                <label for="courseName">Course Name:</label>
+                <input type="text" id="courseName" name="courseName" class="form-control"
+                       value="<%= courseToEdit ? courseToEdit.courseName : (locals.courseToEdit && locals.courseToEdit.courseName ? locals.courseToEdit.courseName : '') %>" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" class="form-control" rows="5"
+                          placeholder="Provide a brief overview of the course content and objectives."><%= courseToEdit ? courseToEdit.description : (locals.courseToEdit && locals.courseToEdit.description ? locals.courseToEdit.description : '') %></textarea>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Details & Assignment</legend>
+            <div class="form-group">
+                <label for="teacher">Assign Teacher:</label>
+                <select id="teacher" name="teacher" class="form-control" required>
+                    <option value="">-- Select a Teacher --</option>
+                    <% if (teachers && teachers.length > 0) { %>
+                        <% teachers.forEach(t => { %>
+                            <option value="<%= t._id %>"
+                                    <%= (courseToEdit && courseToEdit.teacher && courseToEdit.teacher.toString() === t._id.toString()) || (locals.courseToEdit && locals.courseToEdit.teacher && locals.courseToEdit.teacher.toString() === t._id.toString()) ? 'selected' : '' %>>
+                                <%= t.fullName || t.username %>
+                            </option>
+                        <% }); %>
+                    <% } else { %>
+                        <option value="" disabled>No teachers available. Please create teacher accounts first.</option>
+                    <% } %>
+                </select>
+            </div>
+            <div class="form-group inline-fields">
+                <div>
+                    <label for="credits">Credits:</label>
+                    <input type="number" id="credits" name="credits" class="form-control"
+                           value="<%= courseToEdit ? courseToEdit.credits : (locals.courseToEdit && locals.courseToEdit.credits ? locals.courseToEdit.credits : 3) %>" min="0" step="0.5" required>
+                </div>
+                <div>
+                    <label for="semester">Semester (Optional):</label>
+                    <input type="text" id="semester" name="semester" class="form-control"
+                           value="<%= courseToEdit ? courseToEdit.semester : (locals.courseToEdit && locals.courseToEdit.semester ? locals.courseToEdit.semester : '') %>" placeholder="E.g., Fall 2024, Spring 2025">
+                </div>
+            </div>
+             <div class="form-group checkbox-group">
+                <% const currentIsActive = courseToEdit ? courseToEdit.isActive : (locals.courseToEdit ? locals.courseToEdit.isActive : true); %>
+                <input type="checkbox" id="isActive" name="isActive" <%= currentIsActive ? 'checked' : '' %>>
+                <label for="isActive" class="checkbox-label">Course Active</label>
+                <small>Inactive courses may not be visible or accessible to students/teachers.</small>
+            </div>
+        </fieldset>
+
+        <% if (courseToEdit) { %>
+        <fieldset>
+            <legend>Manage Enrolled Students (Advanced)</legend>
+            <div class="form-group">
+                <label for="studentsEnrolled">Student IDs (comma-separated):</label>
+                <input type="text" id="studentsEnrolled" name="studentsEnrolled" class="form-control"
+                       value="<%= courseToEdit && courseToEdit.studentsEnrolled ? courseToEdit.studentsEnrolled.join(',') : '' %>"
+                       placeholder="Enter comma-separated User IDs of students to enroll.">
+                <small>Caution: Directly managing enrollments here requires knowing User IDs. Student self-enrollment or batch enrollment features might be added later.</small>
+                <p class="mt-1"><strong>Currently Enrolled:</strong>
+                    <% if (courseToEdit && courseToEdit.studentsEnrolled && courseToEdit.studentsEnrolled.length > 0) { %>
+                        <%= courseToEdit.studentsEnrolled.length %> student(s).
+                        <% if (courseToEdit.populatedStudents && courseToEdit.populatedStudents.length > 0) { %>
+                            (<% courseToEdit.populatedStudents.slice(0,5).forEach(s => { %><%= s.username %>, <% }); %> <% if (courseToEdit.populatedStudents.length > 5) { %>... <% } %>)
+                        <% } %>
+                    <% } else { %>
+                        None
+                    <% } %>
+                </p>
+            </div>
+        </fieldset>
+        <% } %>
+
+
+        <button type="submit" class="btn"><%= courseToEdit ? 'Update Course' : 'Create Course' %></button>
+    </form>
+</div>
+
+<!-- Re-use styles from admin/user-form.ejs or define specific ones -->
+<style>
+    .admin-form-container { padding: 20px; }
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+    }
+    .page-header h1 { color: var(--navy); margin: 0; }
+
+    .admin-styled-form {
+        background-color: var(--white);
+        padding: 25px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+    .admin-styled-form fieldset {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+    }
+    .admin-styled-form legend {
+        font-weight: bold;
+        color: var(--navy);
+        padding: 0 10px;
+        font-size: 1.2em;
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: 500; color: #333; }
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 0.95em;
+    }
+    .checkbox-group input[type="checkbox"] { margin-right: 8px; width: auto; }
+    .checkbox-group .checkbox-label { font-weight: normal; margin-bottom: 0; }
+    .checkbox-group small, .form-group small { display: block; font-size:0.8em; color:#555; margin-top: 4px; }
+    .inline-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+</style>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,168 @@
+<%- include('../partials/header') %>
+
+<div class="admin-form-container">
+    <div class="page-header">
+        <h1><%= userToEdit ? 'Edit User' : 'Create New User' %></h1>
+        <a href="/admin/users" class="btn btn-secondary btn-small">Back to Users List</a>
+    </div>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <form method="POST"
+          action="<%= userToEdit ? `/admin/users/${userToEdit._id}` : '/admin/users' %>"
+          class="styled-form admin-styled-form">
+
+        <% if (typeof csrfToken !== 'undefined' && csrfToken) { %> <%# For CSRF protection if added later %>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% } %>
+
+        <fieldset>
+            <legend>Account Information</legend>
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" class="form-control"
+                       value="<%= userToEdit ? userToEdit.username : (locals.userToEdit && locals.userToEdit.username ? locals.userToEdit.username : '') %>" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" class="form-control"
+                       value="<%= userToEdit ? userToEdit.email : (locals.userToEdit && locals.userToEdit.email ? locals.userToEdit.email : '') %>" required>
+            </div>
+            <div class="form-group">
+                <label for="newPassword">Password:</label>
+                <input type="password" id="newPassword" name="newPassword" class="form-control"
+                       placeholder="<%= userToEdit ? 'Leave blank to keep current password' : 'Enter password' %>"
+                       <%= userToEdit ? '' : 'required' %>>
+                 <% if (userToEdit) { %> <small>Enter a new password only if you want to change it.</small> <% } %>
+            </div>
+            <div class="form-group">
+                <label for="role">Role:</label>
+                <select id="role" name="role" class="form-control" required onchange="toggleAdminRoleSpecificFields()">
+                    <% const currentRole = userToEdit ? userToEdit.role : (locals.userToEdit && locals.userToEdit.role ? locals.userToEdit.role : ''); %>
+                    <option value="student" <%= currentRole === 'student' ? 'selected' : '' %>>Student</option>
+                    <option value="teacher" <%= currentRole === 'teacher' ? 'selected' : '' %>>Teacher</option>
+                    <option value="admin" <%= currentRole === 'admin' ? 'selected' : '' %>>Admin</option>
+                </select>
+            </div>
+             <div class="form-group checkbox-group">
+                <% const currentIsActive = userToEdit ? userToEdit.isActive : (locals.userToEdit ? locals.userToEdit.isActive : true); %>
+                <input type="checkbox" id="isActive" name="isActive" <%= currentIsActive ? 'checked' : '' %>>
+                <label for="isActive" class="checkbox-label">Account Active</label>
+                <small>Inactive accounts cannot log in.</small>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Personal Information</legend>
+            <div class="form-group">
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" name="firstName" class="form-control"
+                       value="<%= userToEdit ? userToEdit.firstName : (locals.userToEdit && locals.userToEdit.firstName ? locals.userToEdit.firstName : '') %>">
+            </div>
+            <div class="form-group">
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" class="form-control"
+                       value="<%= userToEdit ? userToEdit.lastName : (locals.userToEdit && locals.userToEdit.lastName ? locals.userToEdit.lastName : '') %>">
+            </div>
+        </fieldset>
+
+        <fieldset id="student-admin-fields" style="display: <%= (userToEdit && userToEdit.role === 'student') || (locals.userToEdit && locals.userToEdit.role === 'student') ? 'block' : 'none' %>;">
+            <legend>Student Details</legend>
+            <div class="form-group">
+                <label for="studentId">Student ID:</label>
+                <input type="text" id="studentId" name="studentId" class="form-control"
+                       value="<%= userToEdit && userToEdit.studentDetails ? userToEdit.studentDetails.studentId : (locals.userToEdit && locals.userToEdit.studentDetails ? locals.userToEdit.studentDetails.studentId : '') %>">
+            </div>
+            <div class="form-group">
+                <label for="currentGradeLevel">Current Grade Level:</label>
+                <input type="text" id="currentGradeLevel" name="currentGradeLevel" class="form-control"
+                       value="<%= userToEdit && userToEdit.studentDetails ? userToEdit.studentDetails.currentGradeLevel : (locals.userToEdit && locals.userToEdit.studentDetails ? locals.userToEdit.studentDetails.currentGradeLevel : '') %>">
+            </div>
+        </fieldset>
+
+        <fieldset id="teacher-admin-fields" style="display: <%= (userToEdit && userToEdit.role === 'teacher') || (locals.userToEdit && locals.userToEdit.role === 'teacher') ? 'block' : 'none' %>;">
+            <legend>Teacher Details</legend>
+            <div class="form-group">
+                <label for="employeeId">Employee ID:</label>
+                <input type="text" id="employeeId" name="employeeId" class="form-control"
+                       value="<%= userToEdit && userToEdit.teacherDetails ? userToEdit.teacherDetails.employeeId : (locals.userToEdit && locals.userToEdit.teacherDetails ? locals.userToEdit.teacherDetails.employeeId : '') %>">
+            </div>
+            <div class="form-group">
+                <label for="department">Department:</label>
+                <input type="text" id="department" name="department" class="form-control"
+                       value="<%= userToEdit && userToEdit.teacherDetails ? userToEdit.teacherDetails.department : (locals.userToEdit && locals.userToEdit.teacherDetails ? locals.userToEdit.teacherDetails.department : '') %>">
+            </div>
+        </fieldset>
+
+        <button type="submit" class="btn"><%= userToEdit ? 'Update User' : 'Create User' %></button>
+    </form>
+</div>
+
+<script>
+    function toggleAdminRoleSpecificFields() {
+        const role = document.getElementById('role').value;
+        const studentFields = document.getElementById('student-admin-fields');
+        const teacherFields = document.getElementById('teacher-admin-fields');
+
+        studentFields.style.display = 'none';
+        teacherFields.style.display = 'none';
+
+        if (role === 'student') {
+            studentFields.style.display = 'block';
+        } else if (role === 'teacher') {
+            teacherFields.style.display = 'block';
+        }
+    }
+    // Initialize on page load in case of editing or form repopulation
+    document.addEventListener('DOMContentLoaded', toggleAdminRoleSpecificFields);
+</script>
+
+<style>
+    .admin-form-container { padding: 20px; }
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+    }
+    .page-header h1 { color: var(--navy); margin: 0; }
+
+    .admin-styled-form {
+        background-color: var(--white); /* Different from other forms for distinction */
+        padding: 25px;
+        border-radius: 8px;
+        border: 1px solid #ddd; /* Softer border */
+    }
+    .admin-styled-form fieldset {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+    }
+    .admin-styled-form legend {
+        font-weight: bold;
+        color: var(--navy);
+        padding: 0 10px;
+        font-size: 1.2em;
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: 500; color: #333; }
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 0.95em;
+    }
+    .checkbox-group { display: flex; align-items: center; }
+    .checkbox-group input[type="checkbox"] { margin-right: 8px; width: auto; }
+    .checkbox-group .checkbox-label { font-weight: normal; margin-bottom: 0; }
+    .checkbox-group small, .form-group small { display: block; font-size:0.8em; color:#555; margin-top: 4px; }
+</style>
+
+<%- include('../partials/footer') %>

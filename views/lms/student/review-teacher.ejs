@@ -1,0 +1,164 @@
+<%- include('../../partials/header') %>
+
+<div class="review-teacher-container">
+    <h1>Review: <%= teacher.fullName %> for <%= course.courseName %></h1>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+    <% if (req.query.review_success === 'true' && !existingReview) { %> <%# Show only if not an update %>
+        <div class="alert alert-success">Thank you for your review!</div>
+    <% } %>
+     <% if (req.query.review_success === 'true' && existingReview) { %>
+        <div class="alert alert-success">Your review has been updated!</div>
+    <% } %>
+
+
+    <% if (existingReview) { %>
+        <div class="existing-review-info section">
+            <h2>Your Previous Review</h2>
+            <p><strong>Rating:</strong>
+                <% for(let i = 1; i <= 5; i++) { %>
+                    <span class="star <%= i <= existingReview.rating ? 'filled' : '' %>">&#9733;</span>
+                <% } %>
+                (<%= existingReview.rating %>/5)
+            </p>
+            <p><strong>Comment:</strong> <%= existingReview.comment || 'No comment provided.' %></p>
+            <p><strong>Anonymous:</strong> <%= existingReview.isAnonymous ? 'Yes' : 'No' %></p>
+            <p><em>You can update your review below. Submitting again will overwrite your previous feedback.</em></p>
+        </div>
+    <% } %>
+
+    <form action="/lms/student/courses/<%= course._id %>/review-teacher" method="POST" class="review-form section">
+        <input type="hidden" name="teacherId" value="<%= teacher._id %>">
+
+        <div class="form-group">
+            <label for="rating">Overall Rating (1-5 Stars):</label>
+            <div class="star-rating">
+                <% for(let i = 1; i <= 5; i++) { %>
+                    <input type="radio" id="star<%= i %>" name="rating" value="<%= i %>" <%= existingReview && existingReview.rating == i ? 'checked' : (i == 3 && !existingReview ? 'checked' : '') %> required />
+                    <label for="star<%= i %>" title="<%= i %> stars">&#9733;</label>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="comment">Comments (Optional):</label>
+            <textarea id="comment" name="comment" rows="6" placeholder="Share your experience... (max 2000 characters)"><%= existingReview ? existingReview.comment : '' %></textarea>
+        </div>
+
+        <div class="form-group">
+            <input type="checkbox" id="isAnonymous" name="isAnonymous" value="true" <%= existingReview && existingReview.isAnonymous ? 'checked' : (!existingReview ? 'checked' : '') %>>
+            <label for="isAnonymous" class="checkbox-label">Submit Anonymously</label>
+            <small>If checked, your name will not be directly visible to the teacher with this review (admins may still see it).</small>
+        </div>
+
+        <button type="submit" class="btn"><%= existingReview ? 'Update Review' : 'Submit Review' %></button>
+    </form>
+</div>
+
+<style>
+    .review-teacher-container { padding: 20px; }
+    .review-teacher-container h1 { color: var(--navy); margin-bottom: 20px; }
+
+    .section {
+        background-color: var(--light-gray);
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border-left: 5px solid var(--navy);
+    }
+    .section h2 {
+        color: var(--navy);
+        margin-top: 0;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+    .existing-review-info p { margin-bottom: 8px; }
+    .existing-review-info .star { font-size: 1.2em; }
+    .existing-review-info .star.filled { color: var(--gold); }
+
+
+    .review-form .form-group {
+        margin-bottom: 20px;
+    }
+    .review-form label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: var(--navy);
+    }
+    .review-form textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        min-height: 100px;
+    }
+    .review-form .checkbox-label {
+        font-weight: normal;
+        display: inline; /* Align with checkbox */
+        margin-left: 5px;
+    }
+    .review-form small {
+        display: block;
+        font-size: 0.9em;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Star Rating CSS */
+    .star-rating {
+        display: flex; /* Align stars horizontally */
+        flex-direction: row-reverse; /* To fill stars from right to left on hover/selection */
+        justify-content: flex-end; /* Align to the right, so 1 star is on the left */
+        font-size: 2em; /* Size of stars */
+    }
+    .star-rating input[type="radio"] {
+        display: none; /* Hide the actual radio buttons */
+    }
+    .star-rating label {
+        color: #ccc; /* Default empty star color */
+        cursor: pointer;
+        padding: 0 0.1em; /* Spacing between stars */
+        margin:0; /* Reset label margin */
+    }
+    /* When a radio button is checked, all preceding stars (labels) get the gold color */
+    .star-rating input[type="radio"]:checked ~ label,
+    .star-rating label:hover, /* Highlight stars on hover */
+    .star-rating label:hover ~ label { /* Highlight preceding stars on hover too */
+        color: var(--gold);
+    }
+    /* Keep checked stars gold even when not hovering */
+    .star-rating input[type="radio"]:checked + label {
+        color: var(--gold);
+    }
+    /* Fix for hover only affecting one direction when using flex-direction: row-reverse */
+    /* This part might need adjustment or be simplified if the hover effect isn't perfect */
+    .star-rating:hover input[type="radio"]:not(:checked) ~ label {
+      /* color: #ccc; */ /* This might cause flickering, test carefully */
+    }
+
+
+    .alert {
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        text-align: center;
+    }
+    .alert-danger {
+        color: #a94442;
+        background-color: #f2dede;
+        border-color: #ebccd1;
+    }
+    .alert-success {
+        color: #3c763d;
+        background-color: #dff0d8;
+        border-color: #d6e9c6;
+    }
+</style>
+
+<%- include('../../partials/footer') %>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchoolName | <%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="logo"><a href="/">School<span>Name</span></a></div>
+            <nav>
+                <ul>
+                    <li class="<%= currentPath === '/' ? 'active' : '' %>"><a href="/">Home</a></li>
+                    <li class="<%= currentPath === '/about' ? 'active' : '' %>"><a href="/about">About Us</a></li>
+                    <li class="<%= currentPath === '/academics' ? 'active' : '' %>"><a href="/academics">Academics</a></li>
+                    <li class="<%= currentPath === '/admissions' ? 'active' : '' %>"><a href="/admissions">Admissions</a></li>
+                    <li class="<%= currentPath === '/news' ? 'active' : '' %>"><a href="/news">News & Events</a></li>
+                    <li class="<%= currentPath === '/contact' ? 'active' : '' %>"><a href="/contact">Contact</a></li>
+
+                    <% if (typeof user !== 'undefined' && user) { %>
+                        <li class="<%= currentPath === '/dashboard' ? 'active' : '' %>"><a href="/dashboard">Dashboard</a></li>
+                        <li>
+                            <form action="/auth/logout" method="POST" style="display: inline;">
+                                <button type="submit" class="btn-link-style">Logout</button>
+                            </form>
+                        </li>
+                        <li class="user-greeting">Welcome, <%= user.username %>!</li>
+                    <% } else { %>
+                        <li><a href="/login" class="btn btn-secondary" style="padding: 5px 10px; margin-left:10px;">Login</a></li>
+                        <li><a href="/register" style="margin-left:5px;">Register</a></li>
+                    <% } %>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <%- include('messages') %> <!-- Include flash messages here -->
+        <main class="main-content">
+            <% if (title) { %>
+            <h1 class="page-title"><%= title %></h1>
+            <% } %>
+            <!-- Content will go here -->
+        </main>
+    </div>
+
+    <style>
+        /* Styles for logout button to look like a link */
+        .btn-link-style {
+            background: none;
+            border: none;
+            color: var(--white); /* Or var(--gold) on hover if matches other links */
+            padding: 0;
+            font: inherit;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 16px; /* Match other nav links */
+        }
+        .btn-link-style:hover {
+            color: var(--gold);
+            font-weight: bold;
+        }
+        .user-greeting {
+            margin-left: 15px;
+            color: var(--gold); /* Make it stand out a bit */
+            /* Not a link, so no hover effects needed unless desired */
+        }
+        /* Ensure logo link is white and not default blue */
+        header #logo a {
+            color: var(--white);
+            text-decoration: none;
+        }
+         header #logo a span {
+            color: var(--gold);
+        }
+    </style>
+</body>
+</html>

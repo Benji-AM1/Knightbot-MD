@@ -1,0 +1,113 @@
+<%- include('../../partials/header') %>
+
+<div class="assignment-form-container">
+    <div class="page-header">
+        <h1><%= assignment ? 'Edit Assignment' : 'Create New Assignment' %></h1>
+        <p>For Course: <a href="/lms/teacher/courses/<%= courseId %>"><%= assignment ? assignment.course.courseName : (locals.course ? locals.course.courseName : 'Course') %></a></p> <%# Needs course name passed for new %>
+        <a href="/lms/teacher/courses/<%= courseId %>" class="btn btn-secondary btn-small">Back to Manage Course</a>
+    </div>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <form method="POST"
+          action="<%= assignment ? `/lms/teacher/courses/${courseId}/assignments/${assignment._id}` : `/lms/teacher/courses/${courseId}/assignments` %>"
+          class="styled-form">
+
+        <% if (typeof csrfToken !== 'undefined' && csrfToken) { %>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% } %>
+
+        <div class="form-group">
+            <label for="title">Assignment Title:</label>
+            <input type="text" id="title" name="title" class="form-control"
+                   value="<%= assignment ? assignment.title : (locals.assignment && locals.assignment.title ? locals.assignment.title : '') %>" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" class="form-control" rows="8"
+                      placeholder="Provide clear instructions, resources, and expectations for the assignment."><%= assignment ? assignment.description : (locals.assignment && locals.assignment.description ? locals.assignment.description : '') %></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="dueDate">Due Date & Time:</label>
+            <input type="datetime-local" id="dueDate" name="dueDate" class="form-control"
+                   value="<%= assignment && assignment.dueDate ? new Date(assignment.dueDate).toISOString().substring(0, 16) : (locals.assignment && locals.assignment.dueDate ? new Date(locals.assignment.dueDate).toISOString().substring(0,16) : '') %>" required>
+        </div>
+
+        <div class="form-group">
+            <label for="totalMarks">Total Marks:</label>
+            <input type="number" id="totalMarks" name="totalMarks" class="form-control"
+                   value="<%= assignment ? assignment.totalMarks : (locals.assignment && locals.assignment.totalMarks ? locals.assignment.totalMarks : 100) %>" min="0" step="1" required>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="allowSubmissionsAfterDueDate" name="allowSubmissionsAfterDueDate"
+                   <%= assignment && assignment.allowSubmissionsAfterDueDate ? 'checked' : (locals.assignment && locals.assignment.allowSubmissionsAfterDueDate ? 'checked' : '') %>>
+            <label for="allowSubmissionsAfterDueDate" class="checkbox-label">Allow Submissions After Due Date</label>
+            <small>If checked, students can submit late (submissions will be marked 'Late'). If unchecked, submissions close strictly at the due date (unless they've already submitted once).</small>
+        </div>
+
+        <!-- Placeholder for assignment file upload for teacher, if needed -->
+        <!--
+        <div class="form-group">
+            <label for="assignmentFile">Upload Assignment File (Optional):</label>
+            <input type="file" id="assignmentFile" name="assignmentFile" class="form-control-file">
+            <% if (assignment && assignment.fileUrl) { %>
+                <p><small>Current file: <a href="<%= assignment.fileUrl %>" target="_blank">View File</a>. Uploading a new file will replace it.</small></p>
+            <% } %>
+        </div>
+        -->
+
+        <button type="submit" class="btn"><%= assignment ? 'Update Assignment' : 'Create Assignment' %></button>
+    </form>
+</div>
+
+<style>
+    .assignment-form-container { padding: 20px; }
+    .page-header {
+        display: flex;
+        flex-wrap: wrap; /* Allow items to wrap */
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+    }
+    .page-header h1 { color: var(--navy); margin: 0 0 5px 0; width: 100%; } /* Title full width */
+    .page-header p { margin: 0 0 10px 0; font-size: 1.0em; }
+    .page-header p a { color: var(--accent-blue); }
+    .page-header .btn-secondary { margin-top: 5px; } /* Adjust button spacing if needed */
+
+
+    .styled-form {
+        background-color: var(--light-gray);
+        padding: 25px;
+        border-radius: 8px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--navy); }
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 1em;
+    }
+    textarea.form-control { min-height: 150px; }
+    input[type="datetime-local"].form-control,
+    input[type="number"].form-control {
+        max-width: 250px; /* More appropriate width for these inputs */
+    }
+    .form-control-file { padding: 5px; } /* Adjust if using file input */
+
+    .checkbox-group { display: flex; align-items: center; }
+    .checkbox-group input[type="checkbox"] { margin-right: 10px; width: auto; }
+    .checkbox-group .checkbox-label { font-weight: normal; margin-bottom: 0; }
+    .checkbox-group small { margin-left: 20px; font-size:0.85em; color:#555; }
+</style>
+
+<%- include('../../partials/footer') %>

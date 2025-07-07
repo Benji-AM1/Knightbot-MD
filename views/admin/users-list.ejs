@@ -1,0 +1,118 @@
+<%- include('../partials/header') %>
+
+<div class="admin-page-container">
+    <div class="page-header">
+        <h1>Manage Users (<%= users.length %>)</h1>
+        <a href="/admin/users/new" class="btn">Create New User</a>
+    </div>
+
+    <% if (typeof req !== 'undefined' && req.query && req.query.successMessage) { %>
+        <div class="alert alert-success"><%= decodeURIComponent(req.query.successMessage) %></div>
+    <% } %>
+    <% if (typeof req !== 'undefined' && req.query && req.query.errorMessage) { %>
+        <div class="alert alert-danger"><%= decodeURIComponent(req.query.errorMessage) %></div>
+    <% } %>
+
+    <div class="table-responsive-wrapper">
+        <table class="admin-table users-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Date Joined</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (users && users.length > 0) { %>
+                    <% users.forEach(userToList => { %>
+                        <tr>
+                            <td><%= userToList.username %></td>
+                            <td><%= userToList.fullName || `${userToList.firstName || ''} ${userToList.lastName || ''}`.trim() %></td>
+                            <td><%= userToList.email %></td>
+                            <td><span class="role-tag role-<%= userToList.role %>"><%= userToList.role.charAt(0).toUpperCase() + userToList.role.slice(1) %></span></td>
+                            <td>
+                                <span class="status-<%= userToList.isActive ? 'active' : 'inactive' %>">
+                                    <%= userToList.isActive ? 'Active' : 'Inactive' %>
+                                </span>
+                            </td>
+                            <td><%= new Date(userToList.dateJoined).toLocaleDateString() %></td>
+                            <td class="actions-cell">
+                                <a href="/admin/users/<%= userToList._id %>/edit" class="btn btn-small btn-secondary">Edit</a>
+                                <% if (user && user.id !== userToList._id.toString()) { // Admin cannot delete themselves %>
+                                <form action="/admin/users/<%= userToList._id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete user <%= userToList.username %>? This action cannot be undone.');">
+                                    <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                                </form>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="7" class="text-center">No users found.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .admin-page-container { padding: 20px; }
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+    }
+    .page-header h1 { color: var(--navy); margin: 0; }
+
+    .table-responsive-wrapper { overflow-x: auto; }
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: var(--white);
+    }
+    .admin-table th, .admin-table td {
+        border: 1px solid #ddd;
+        padding: 10px 12px;
+        text-align: left;
+        font-size: 0.95em;
+        vertical-align: middle;
+    }
+    .admin-table th {
+        background-color: var(--navy);
+        color: var(--white);
+        font-weight: bold;
+    }
+    .admin-table tbody tr:nth-child(even) {
+        background-color: var(--light-gray);
+    }
+    .admin-table tbody tr:hover {
+        background-color: #e8f4f8; /* Light blue hover */
+    }
+    .actions-cell .btn { margin-right: 5px; margin-bottom: 5px; } /* For wrapping on small screens */
+    .actions-cell form { margin-right: 5px; margin-bottom: 5px; }
+
+    .role-tag {
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 0.85em;
+        font-weight: bold;
+        color: var(--white);
+    }
+    .role-admin { background-color: #c0392b; } /* Red */
+    .role-teacher { background-color: #2980b9; } /* Blue */
+    .role-student { background-color: #27ae60; } /* Green */
+
+    .status-active { color: #27ae60; font-weight: bold; }
+    .status-inactive { color: #7f8c8d; font-weight: bold; }
+</style>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,137 @@
+<%- include('../../partials/header') %>
+
+<div class="course-details-container">
+    <div class="course-header">
+        <h1><%= course.courseName %> (<%= course.courseCode %>)</h1>
+        <% if (course.teacher) { %>
+            <p class="teacher-info">Taught by: <strong><%= course.teacher.fullName %></strong>
+                <% if (course.teacher.teacherDetails && course.teacher.teacherDetails.department) { %>
+                    (<%= course.teacher.teacherDetails.department %> Department)
+                <% } %>
+            </p>
+        <% } %>
+    </div>
+
+    <div class="course-actions">
+        <a href="/lms/student/courses/<%= course._id %>/review-teacher" class="btn btn-secondary">Review Teacher</a>
+        <!-- Add other actions like "View Grades for this Course" if applicable -->
+    </div>
+
+    <div class="course-content-section">
+        <h2>Course Description</h2>
+        <p><%= course.description || 'No description provided.' %></p>
+    </div>
+
+    <% if (course.syllabus) { %>
+        <div class="course-content-section">
+            <h2>Syllabus</h2>
+            <% if (course.syllabus.startsWith('http')) { %>
+                <p><a href="<%= course.syllabus %>" target="_blank" class="btn">Download Syllabus</a></p>
+            <% } else { %>
+                <p><%= course.syllabus %></p>
+            <% } %>
+        </div>
+    <% } %>
+
+    <div class="course-content-section">
+        <h2>Course Materials</h2>
+        <% if (courseMaterials && courseMaterials.length > 0) { %>
+            <ul class="materials-list">
+                <% courseMaterials.forEach(material => { %>
+                    <li>
+                        <a href="<%= material.url %>" download><%= material.title %></a>
+                        <% if (material.description) { %><p class="material-description"><%= material.description %></p><% } %>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p>No course materials uploaded yet.</p>
+        <% } %>
+        <!-- Placeholder for teacher to upload materials - this is student view -->
+    </div>
+
+    <div class="course-content-section">
+        <h2>Assignments</h2>
+        <% if (assignments && assignments.length > 0) { %>
+            <ul class="assignments-list">
+                <% assignments.forEach(assignment => { %>
+                    <li>
+                        <a href="/lms/student/assignments/<%= assignment._id %>"><strong><%= assignment.title %></strong></a>
+                        <span class="due-date">Due: <%= new Date(assignment.dueDate).toLocaleDateString() %> <%= new Date(assignment.dueDate).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) %></span>
+                        <p><%= assignment.description ? assignment.description.substring(0, 100) + (assignment.description.length > 100 ? '...' : '') : '' %></p>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p>No assignments posted for this course yet.</p>
+        <% } %>
+    </div>
+</div>
+
+<style>
+    .course-details-container {
+        padding: 20px;
+    }
+    .course-header {
+        border-bottom: 2px solid var(--gold);
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+    }
+    .course-header h1 {
+        color: var(--navy);
+        margin-top: 0;
+    }
+    .teacher-info {
+        font-size: 1.1em;
+        color: #555;
+    }
+    .course-actions {
+        margin-bottom: 20px;
+    }
+    .course-content-section {
+        background-color: var(--light-gray);
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border-left: 5px solid var(--navy);
+    }
+    .course-content-section h2 {
+        color: var(--navy);
+        margin-top: 0;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+    .materials-list, .assignments-list {
+        list-style: none;
+        padding-left: 0;
+    }
+    .materials-list li, .assignments-list li {
+        padding: 10px 0;
+        border-bottom: 1px dotted #ccc;
+    }
+    .materials-list li:last-child, .assignments-list li:last-child {
+        border-bottom: none;
+    }
+    .materials-list a, .assignments-list a {
+        color: var(--navy);
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .materials-list a:hover, .assignments-list a:hover {
+        text-decoration: underline;
+    }
+    .material-description {
+        font-size: 0.9em;
+        color: #666;
+        margin-top: 5px;
+    }
+    .due-date {
+        font-size: 0.9em;
+        color: #e74c3c; /* A reddish color for due dates */
+        margin-left: 10px;
+        font-style: italic;
+    }
+</style>
+
+<%- include('../../partials/footer') %>

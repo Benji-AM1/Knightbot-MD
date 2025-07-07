@@ -1,0 +1,96 @@
+<%- include('../../partials/header') %>
+
+<div class="teacher-courses-list-container">
+    <h1>My Courses</h1>
+    <p>Manage your courses, view student rosters, create assignments, and upload materials.</p>
+
+    <% if (courses && courses.length > 0) { %>
+        <ul class="course-cards-list">
+            <% courses.forEach(course => { %>
+                <li class="course-card">
+                    <div class="course-card-header">
+                        <h3><%= course.courseName %> (<%= course.courseCode %>)</h3>
+                    </div>
+                    <div class="course-card-body">
+                        <p><%= course.description ? course.description.substring(0, 150) + (course.description.length > 150 ? '...' : '') : 'No description.' %></p>
+                        <p><strong>Students Enrolled:</strong> <%= course.studentsEnrolled ? course.studentsEnrolled.length : 0 %></p>
+                        <p><strong>Credits:</strong> <%= course.credits %></p>
+                        <% if (course.semester) { %>
+                            <p><strong>Semester:</strong> <%= course.semester %></p>
+                        <% } %>
+                    </div>
+                    <div class="course-card-footer">
+                        <a href="/lms/teacher/courses/<%= course._id %>" class="btn">Manage Course</a>
+                        <!-- Add quick links like "View Assignments" or "View Submissions" if desired -->
+                    </div>
+                </li>
+            <% }); %>
+        </ul>
+    <% } else { %>
+        <div class="alert alert-info">You are not currently assigned to teach any courses. Contact an administrator if this is an error.</div>
+    <% } %>
+
+    <!-- Teachers typically don't create courses themselves, admins do.
+         If teachers can, a "Create New Course" button would go here.
+    <a href="/lms/teacher/courses/new" class="btn btn-primary mt-2">Create New Course</a>
+    -->
+</div>
+
+<style>
+    .teacher-courses-list-container { padding: 20px; }
+    .teacher-courses-list-container h1 { color: var(--navy); margin-bottom: 10px; }
+    .teacher-courses-list-container > p { margin-bottom: 25px; font-size: 1.1em; }
+
+    .course-cards-list {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+    }
+    .course-card {
+        background-color: var(--white);
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        transition: box-shadow 0.3s ease;
+    }
+    .course-card:hover {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .course-card-header {
+        background-color: var(--navy);
+        color: var(--white);
+        padding: 15px 20px;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+    }
+    .course-card-header h3 {
+        margin: 0;
+        font-size: 1.3em;
+    }
+    .course-card-body {
+        padding: 20px;
+        flex-grow: 1; /* Allows body to expand */
+    }
+    .course-card-body p {
+        margin-bottom: 10px;
+        font-size: 0.95em;
+        color: #333;
+    }
+    .course-card-body p strong {
+        color: var(--navy);
+    }
+    .course-card-footer {
+        padding: 15px 20px;
+        background-color: var(--light-gray);
+        border-top: 1px solid #eee;
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+        text-align: right;
+    }
+</style>
+
+<%- include('../../partials/footer') %>

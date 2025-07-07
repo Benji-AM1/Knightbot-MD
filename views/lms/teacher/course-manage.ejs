@@ -1,0 +1,162 @@
+<%- include('../../partials/header') %>
+
+<div class="course-manage-container">
+    <div class="page-header">
+        <h1>Manage: <%= course.courseName %> (<%= course.courseCode %>)</h1>
+        <a href="/lms/teacher/courses" class="btn btn-secondary btn-small">Back to My Courses</a>
+    </div>
+
+    <div class="course-manage-grid">
+        <!-- Course Info & Basic Actions -->
+        <section class="widget course-info-widget">
+            <h2>Course Details</h2>
+            <p><strong>Description:</strong> <%= course.description || 'N/A' %></p>
+            <p><strong>Credits:</strong> <%= course.credits %></p>
+            <p><strong>Semester:</strong> <%= course.semester || 'N/A' %></p>
+            <!-- TODO: Edit Course Details (อาจจะให้ Admin ทำ) -->
+        </section>
+
+        <!-- Student Roster -->
+        <section class="widget student-roster-widget">
+            <h2>Student Roster (<%= students.length %>)</h2>
+            <% if (students && students.length > 0) { %>
+                <ul class="student-list">
+                    <% students.forEach(student => { %>
+                        <li>
+                            <%= student.fullName || student.username %>
+                            (<%= student.email %>)
+                            <% if (student.studentDetails && student.studentDetails.studentId) { %>
+                                - ID: <%= student.studentDetails.studentId %>
+                            <% } %>
+                            <!-- TODO: Link to student progress page -->
+                        </li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                <p>No students are currently enrolled in this course.</p>
+            <% } %>
+            <!-- TODO: Manage enrollments (อาจจะให้ Admin ทำ) -->
+        </section>
+
+        <!-- Assignments Management -->
+        <section class="widget assignments-widget">
+            <h2>Assignments (<%= assignments.length %>)</h2>
+            <% if (assignments && assignments.length > 0) { %>
+                <ul class="assignments-list">
+                    <% assignments.forEach(assignment => { %>
+                        <li>
+                            <a href="/lms/teacher/assignments/<%= assignment._id %>/submissions"><%= assignment.title %></a>
+                            <span class="due-date">Due: <%= new Date(assignment.dueDate).toLocaleDateString() %></span>
+                            <div class="assignment-actions">
+                                <a href="/lms/teacher/courses/<%= course._id %>/assignments/<%= assignment._id %>/edit" class="btn btn-small btn-secondary">Edit</a>
+                                <form action="/lms/teacher/courses/<%= course._id %>/assignments/<%= assignment._id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this assignment?');">
+                                    <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                <p>No assignments created for this course yet.</p>
+            <% } %>
+            <a href="/lms/teacher/courses/<%= course._id %>/assignments/new" class="btn mt-1">Create New Assignment</a>
+        </section>
+
+        <!-- Course Materials Management -->
+        <section class="widget materials-widget">
+            <h2>Course Materials</h2>
+            <% if (typeof courseMaterials !== 'undefined' && courseMaterials.length > 0) { %>
+                <ul class="materials-list">
+                    <% courseMaterials.forEach(material => { %>
+                        <li>
+                            <a href="<%= material.fileUrl %>" target="_blank" download><%= material.title %></a>
+                             (<%= material.fileType || 'File' %>, <%= (material.fileSize / 1024).toFixed(1) %> KB)
+                            <p class="material-description"><%= material.description || '' %></p>
+                            <div class="material-actions">
+                                <a href="/lms/teacher/materials/<%= material._id %>/edit" class="btn btn-small btn-secondary">Edit</a>
+                                <form action="/lms/teacher/materials/<%= material._id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this material?');">
+                                    <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                <p>No course materials uploaded yet.</p>
+            <% } %>
+            <a href="/lms/teacher/courses/<%= course._id %>/materials/new" class="btn mt-1">Upload New Material</a>
+        </section>
+
+        <!-- Announcements for this Course -->
+        <section class="widget course-announcements-widget">
+            <h2>Announcements for this Course</h2>
+            <!-- TODO: List announcements specific to this course -->
+            <p><em>Feature coming soon...</em></p>
+            <a href="/lms/teacher/announcements/new?courseId=<%= course._id %>" class="btn mt-1">Create Announcement for this Course</a>
+        </section>
+
+    </div>
+</div>
+
+<style>
+    .course-manage-container { padding: 20px; }
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+    }
+    .page-header h1 { color: var(--navy); margin: 0; }
+
+    .course-manage-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+    }
+    .widget {
+        background-color: var(--light-gray);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .widget h2 {
+        color: var(--navy);
+        margin-top: 0;
+        font-size: 1.5em;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+    .widget ul { list-style: none; padding-left: 0; }
+    .widget ul li {
+        padding: 8px 0;
+        border-bottom: 1px dotted #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap; /* Allow actions to wrap on small screens */
+    }
+    .widget ul li:last-child { border-bottom: none; }
+    .widget ul li a { color: var(--accent-blue); text-decoration: none; font-weight:bold; }
+    .widget ul li a:hover { text-decoration: underline; }
+
+    .student-list li { display: block; } /* Simpler list for students */
+    .assignments-list .due-date, .materials-list .file-info {
+        font-size: 0.85em;
+        color: #555;
+        margin-left: 10px;
+    }
+    .assignment-actions, .material-actions {
+        margin-left: auto; /* Push actions to the right */
+        padding-left: 10px; /* Space from item title */
+    }
+    .assignment-actions .btn, .material-actions .btn { margin-left: 5px; }
+    .material-description { font-size: 0.9em; color: #666; width:100%; margin-top: 3px; }
+
+    .btn-danger { background-color: #d9534f; border-color: #d43f3a; }
+    .btn-danger:hover { background-color: #c9302c; border-color: #ac2925; }
+</style>
+
+<%- include('../../partials/footer') %>

@@ -1,0 +1,21 @@
+<%- include('partials/header', { user: typeof user !== 'undefined' ? user : null }) %>
+
+<div style="text-align: center; padding: 40px 0; background-color: #fff8dc; border: 1px solid var(--gold); border-radius: 8px;">
+    <h1 style="font-size: 3em; color: var(--navy);">Access Denied</h1>
+    <img src="/images/access-denied.png" alt="Access Denied" style="width: 150px; margin: 20px 0;" />
+    <!-- We'll need an access-denied.png or similar image in public/images -->
+    <h2>You do not have permission to view this page.</h2>
+
+    <% if (typeof message !== 'undefined' && message) { %>
+        <p><%= message %></p>
+    <% } else { %>
+        <p>Your current role does not grant you access to this resource.</p>
+    <% } %>
+
+    <p>If you believe this is an error, please contact the site administrator.</p>
+
+    <a href="/dashboard" class="btn" style="margin-top: 20px;">Go to Dashboard</a>
+    <a href="/" class="btn btn-secondary" style="margin-top: 20px; margin-left: 10px;">Go to Homepage</a>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,31 @@
+<%- include('partials/header') %> <%# res.locals.user should be available %>
+
+<div style="text-align: center; padding: 40px 0; border: 2px solid #cc0000; background-color: #f8d7da; border-radius: 8px;">
+    <h1 style="font-size: 3em; color: #721c24;">Error <%= typeof errorCode !== 'undefined' ? errorCode : 'Occurred' %></h1>
+
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+        <p style="font-size: 1.2em; color: #721c24;"><%= errorMessage %></p>
+    <% } else { %>
+        <p style="font-size: 1.2em; color: #721c24;">An unexpected error occurred on the server.</p>
+    <% } %>
+
+    <p>We apologize for the inconvenience. Please try again later, or contact support if the problem persists.</p>
+
+    <div style="margin-top: 25px;">
+        <a href="/" class="btn">Go to Homepage</a>
+        <% if (user) { %>
+            <a href="/dashboard" class="btn btn-secondary" style="margin-left: 10px;">Go to Dashboard</a>
+        <% } else { %>
+            <a href="/login" class="btn btn-secondary" style="margin-left: 10px;">Login</a>
+        <% } %>
+    </div>
+
+    <% if (process && process.env && process.env.NODE_ENV === 'development' && typeof stack !== 'undefined' && stack) { %>
+        <div style="margin-top: 30px; text-align: left; background-color: #f1f1f1; padding: 15px; border-radius: 5px; max-height: 300px; overflow-y: auto;">
+            <h3 style="color: #333;">Error Stack (Development Mode):</h3>
+            <pre style="white-space: pre-wrap; word-wrap: break-word; color: #555; font-size: 0.9em;"><%= stack %></pre>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

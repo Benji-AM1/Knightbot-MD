@@ -1,0 +1,142 @@
+<%- include('partials/header', { user: typeof user !== 'undefined' ? user : null }) %>
+
+<section id="register-form-section">
+    <h2>Create Your Account</h2>
+    <p>Join our school community. Select your role and fill in the details.</p>
+
+    <% if (typeof messages !== 'undefined' && messages && messages.error) { %>
+        <div class="alert alert-danger"><%= messages.error %></div>
+    <% } %>
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+     <% if (typeof message !== 'undefined' && message) { %> <!-- Generic message -->
+        <div class="alert alert-info"><%= message %></div>
+    <% } %>
+
+
+    <form id="register-form" action="/auth/register" method="POST">
+        <div>
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="firstName" required>
+        </div>
+        <div>
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="lastName" required>
+        </div>
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required minlength="3">
+        </div>
+        <div>
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required minlength="6">
+        </div>
+        <div>
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required>
+        </div>
+        <div>
+            <label for="role">Register as:</label>
+            <select id="role" name="role" required onchange="toggleRoleSpecificFields()">
+                <option value="">-- Select Role --</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <!-- <option value="admin">Admin</option> Admin registration might be handled differently -->
+            </select>
+        </div>
+
+        <div id="student-fields" style="display:none;">
+            <label for="studentId">Student ID:</label>
+            <input type="text" id="studentId" name="studentId">
+            <label for="currentGradeLevel">Current Grade Level (e.g., 9th, 10th):</label>
+            <input type="text" id="currentGradeLevel" name="currentGradeLevel">
+        </div>
+
+        <div id="teacher-fields" style="display:none;">
+            <label for="employeeId">Employee ID:</label>
+            <input type="text" id="employeeId" name="employeeId">
+            <label for="department">Department:</label>
+            <input type="text" id="department" name="department">
+        </div>
+
+        <button type="submit" class="btn">Register</button>
+    </form>
+    <p style="margin-top: 15px;">Already have an account? <a href="/login">Login here</a>.</p>
+</section>
+
+<script>
+    function toggleRoleSpecificFields() {
+        const role = document.getElementById('role').value;
+        const studentFields = document.getElementById('student-fields');
+        const teacherFields = document.getElementById('teacher-fields');
+
+        studentFields.style.display = 'none';
+        teacherFields.style.display = 'none';
+
+        if (role === 'student') {
+            studentFields.style.display = 'block';
+        } else if (role === 'teacher') {
+            teacherFields.style.display = 'block';
+        }
+    }
+
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    function validatePassword(){
+      if(password.value != confirmPassword.value) {
+        confirmPassword.setCustomValidity("Passwords Don't Match");
+      } else {
+        confirmPassword.setCustomValidity('');
+      }
+    }
+    password.onchange = validatePassword;
+    confirmPassword.onkeyup = validatePassword;
+</script>
+
+<style>
+#register-form-section h2 {
+    color: var(--navy);
+    /* border-bottom: 2px solid var(--gold); */ /* Already handled by .page-title in main.css */
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+#register-form-section p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+#register-form {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--light-gray);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+/* General form styles are in style.css, specific adjustments can be made here if needed */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    text-align: center;
+}
+.alert-danger {
+    color: #a94442;
+    background-color: #f2dede;
+    border-color: #ebccd1;
+}
+.alert-info {
+    color: #31708f;
+    background-color: #d9edf7;
+    border-color: #bce8f1;
+}
+</style>
+
+<%- include('partials/footer') %>

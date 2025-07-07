@@ -1,0 +1,67 @@
+<%- include('partials/header') %> <%# res.locals.user is automatically available %>
+
+<% if (user) { %>
+    <h2>My Profile</h2>
+    <div class="profile-details">
+        <p><strong>Username:</strong> <%= user.username %></p>
+        <p><strong>Full Name:</strong> <%= user.fullName || 'Not set' %></p>
+        <p><strong>Email:</strong> <%
+            // Attempt to find the full user object if it was fully populated by a route-specific DB call
+            // For now, we assume 'email' might not be on the res.locals.user if it wasn't selected.
+            // The /auth/me route in auth.js DOES return email.
+            // If req.user from token payload (in auth.js /me) is more complete, use that.
+            // Or, ensure the global middleware in app.js fetches email too.
+            // As a fallback, display a message.
+            if (user.email) { %>
+                <%= user.email %>
+            <% } else { %>
+                Email not available (might require fetching full profile via /auth/me).
+            <% } %>
+        </p>
+        <p><strong>Role:</strong> <%= user.role %></p>
+        <p><strong>Joined:</strong> <%= user.dateJoined ? new Date(user.dateJoined).toLocaleDateString() : 'N/A' %></p> <%# dateJoined might not be on the lean user object %>
+
+        <% if (user.profileImage) { %>
+            <img src="<%= user.profileImage %>" alt="<%= user.username %>'s profile picture" class="profile-image">
+        <% } else { %>
+            <img src="/images/default-profile.png" alt="Default profile picture" class="profile-image"> <%# Need a default-profile.png %>
+        <% } %>
+
+        <% if (user.role === 'student' && user.studentDetails) { %>
+            <h3>Student Information</h3>
+            <p><strong>Student ID:</strong> <%= user.studentDetails.studentId || 'N/A' %></p>
+            <p><strong>Grade Level:</strong> <%= user.studentDetails.currentGradeLevel || 'N/A' %></p>
+        <% } %>
+
+        <% if (user.role === 'teacher' && user.teacherDetails) { %>
+            <h3>Teacher Information</h3>
+            <p><strong>Employee ID:</strong> <%= user.teacherDetails.employeeId || 'N/A' %></p>
+            <p><strong>Department:</strong> <%= user.teacherDetails.department || 'N/A' %></p>
+        <% } %>
+    </div>
+    <a href="/edit-profile" class="btn mt-1">Edit Profile</a> <%# edit-profile route to be created later %>
+
+<% } else { %>
+    <p>Please <a href="/login">login</a> to view your profile.</p>
+<% } %>
+
+<style>
+    .profile-details {
+        background-color: var(--light-gray);
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    .profile-details p {
+        margin-bottom: 10px;
+    }
+    .profile-image {
+        max-width: 150px;
+        max-height: 150px;
+        border-radius: 50%;
+        margin-top: 10px;
+        border: 3px solid var(--gold);
+    }
+</style>
+
+<%- include('partials/footer') %>

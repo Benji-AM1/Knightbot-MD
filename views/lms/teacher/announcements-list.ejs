@@ -1,0 +1,131 @@
+<%- include('../../partials/header') %>
+
+<div class="announcements-list-container">
+    <div class="page-header">
+        <h1>My Announcements</h1>
+        <a href="/lms/teacher/announcements/new" class="btn">Create New Announcement</a>
+    </div>
+
+    <% if (typeof successMessage !== 'undefined' && successMessage) { %> <%# For potential flash messages later %>
+        <div class="alert alert-success"><%= successMessage %></div>
+    <% } %>
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+        <div class="alert alert-danger"><%= errorMessage %></div>
+    <% } %>
+
+    <% if (announcements && announcements.length > 0) { %>
+        <ul class="announcement-items-list">
+            <% announcements.forEach(ann => { %>
+                <li class="announcement-item">
+                    <div class="announcement-item-header">
+                        <h3><%= ann.title %></h3>
+                        <span class="status-<%= ann.isPublished ? 'published' : 'draft' %>">
+                            <%= ann.isPublished ? 'Published' : 'Draft' %>
+                        </span>
+                    </div>
+                    <div class="announcement-item-meta">
+                        <% if (ann.course) { %>
+                            <span class="meta-tag course-tag">Course: <%= ann.course.courseName %> (<%= ann.course.courseCode %>)</span>
+                        <% } else { %>
+                            <span class="meta-tag general-tag">General Announcement</span>
+                        <% } %>
+                        <span class="meta-tag">Audience: <%= ann.audienceRoles.join(', ') %></span>
+                        <span class="meta-tag">Created: <%= new Date(ann.createdAt).toLocaleDateString() %></span>
+                        <% if (ann.publishDate && new Date(ann.publishDate) > new Date(ann.createdAt)) { %>
+                             <span class="meta-tag">Scheduled: <%= new Date(ann.publishDate).toLocaleDateString() %></span>
+                        <% } %>
+                        <% if (ann.expiryDate) { %>
+                             <span class="meta-tag">Expires: <%= new Date(ann.expiryDate).toLocaleDateString() %></span>
+                        <% } %>
+                    </div>
+                    <div class="announcement-item-content">
+                        <p><%= ann.content.substring(0, 200) %><% if (ann.content.length > 200) { %>...<% } %></p>
+                    </div>
+                    <div class="announcement-item-actions">
+                        <a href="/lms/teacher/announcements/<%= ann._id %>/edit" class="btn btn-small btn-secondary">Edit</a>
+                        <form action="/lms/teacher/announcements/<%= ann._id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this announcement?');">
+                            <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                        </form>
+                        <!-- Toggle publish status button could be added here -->
+                    </div>
+                </li>
+            <% }); %>
+        </ul>
+    <% } else { %>
+        <div class="alert alert-info">You have not created any announcements yet. <a href="/lms/teacher/announcements/new">Create one now!</a></div>
+    <% } %>
+</div>
+
+<style>
+    .announcements-list-container { padding: 20px; }
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+    }
+    .page-header h1 { color: var(--navy); margin: 0; }
+
+    .announcement-items-list {
+        list-style: none;
+        padding: 0;
+    }
+    .announcement-item {
+        background-color: var(--white);
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        overflow: hidden; /* Contains floats/margins */
+    }
+    .announcement-item-header {
+        background-color: var(--light-gray);
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+    }
+    .announcement-item-header h3 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 1.25em;
+    }
+    .status-published { color: #27ae60; font-weight: bold; font-size: 0.9em; }
+    .status-draft { color: #7f8c8d; font-weight: bold; font-size: 0.9em; }
+
+    .announcement-item-meta {
+        padding: 10px 20px;
+        font-size: 0.85em;
+        color: #555;
+        border-bottom: 1px dotted #eee;
+    }
+    .meta-tag {
+        display: inline-block;
+        background-color: #e9ecef;
+        padding: 3px 8px;
+        border-radius: 4px;
+        margin-right: 8px;
+        margin-bottom: 5px; /* For wrapping */
+    }
+    .course-tag { background-color: #d1ecf1; color: #0c5460; }
+    .general-tag { background-color: #e2e3e5; color: #383d41; }
+
+    .announcement-item-content {
+        padding: 15px 20px;
+    }
+    .announcement-item-content p {
+        margin: 0;
+        line-height: 1.6;
+    }
+    .announcement-item-actions {
+        padding: 10px 20px;
+        text-align: right;
+        background-color: #f9f9f9;
+    }
+    .announcement-item-actions .btn { margin-left: 8px; }
+</style>
+
+<%- include('../../partials/footer') %>

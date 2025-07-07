@@ -1,0 +1,163 @@
+<%- include('../../partials/header') %>
+
+<div class="assignment-view-container">
+
+    <%# Flash messages are now handled by messages.ejs included in the header %>
+
+    <div class="assignment-header">
+        <h1><%= assignment.title %></h1>
+        <p class="course-link">Course: <a href="/lms/student/courses/<%= assignment.course._id %>"><%= assignment.course.courseName %></a></p>
+        <%
+            const dueDate = new Date(assignment.dueDate);
+            const now = new Date();
+            const timeDiff = dueDate.getTime() - now.getTime();
+            const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+            let dueDateClass = 'due-date-info';
+            let dueText = `Due: ${dueDate.toLocaleDateString()} at ${dueDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+
+            if (timeDiff < 0) {
+                dueDateClass += ' past-due-deadline';
+                dueText = `DEADLINE PASSED: ${dueDate.toLocaleDateString()}`;
+            } else if (daysDiff <= 1) {
+                dueDateClass += ' due-very-soon';
+                dueText = `DUE VERY SOON (Today or Tomorrow!): ${dueDate.toLocaleDateString()}`;
+            } else if (daysDiff <= 3) {
+                dueDateClass += ' due-soon-deadline';
+                dueText = `DUE SOON (in ${daysDiff} days): ${dueDate.toLocaleDateString()}`;
+            }
+        %>
+        <p class="<%= dueDateClass %>"><strong><%= dueText %></strong></p>
+        <p><strong>Total Marks:</strong> <%= assignment.totalMarks %></p>
+    </div>
+
+    <div class="assignment-description section">
+        <h2>Description</h2>
+        <p><%= assignment.description || 'No detailed description provided.' %></p>
+        <% if (assignment.fileUrl) { %>
+            <p><a href="<%= assignment.fileUrl %>" class="btn" download target="_blank">Download Assignment File</a></p>
+        <% } %>
+    </div>
+
+    <div class="submission-section section">
+        <h2>My Submission</h2>
+        <% if (submission) { %>
+            <div class="submission-status">
+                <p><strong>Status:</strong> <span class="status-<%= submission.status.toLowerCase() %>"><%= submission.status %></span></p>
+                <p><strong>Submitted At:</strong> <%= new Date(submission.submittedAt).toLocaleString() %></p>
+                <% if (submission.fileUrl) { %>
+                    <p><strong>Submitted File:</strong> <a href="<%= submission.fileUrl %>" download>Download My Submission</a></p>
+                <% } %>
+                <% if (submission.content) { %>
+                    <p><strong>Submitted Text:</strong></p>
+                    <pre class="submitted-text-content"><%= submission.content %></pre>
+                <% } %>
+                <% if (submission.status === 'Graded') { %>
+                    <div class="grade-details">
+                        <h3>Grade Details</h3>
+                        <p><strong>Grade:</strong> <%= submission.grade %> / <%= assignment.totalMarks %></p>
+                        <% if (submission.teacherFeedback) { %>
+                            <p><strong>Feedback:</strong></p>
+                            <pre class="feedback-content"><%= submission.teacherFeedback %></pre>
+                        <% } %>
+                    </div>
+                <% } %>
+            </div>
+            <% if (submission.status !== 'Graded' && new Date() < new Date(assignment.dueDate) || assignment.allowSubmissionsAfterDueDate) { %>
+                 <p class="mt-1"><em>You can update your submission below. Re-submitting will replace your previous submission.</em></p>
+            <% } %>
+        <% } else { %>
+            <p>You have not submitted this assignment yet.</p>
+        <% } %>
+
+        <% if (new Date() <= new Date(assignment.dueDate) || assignment.allowSubmissionsAfterDueDate || (submission && submission.status !== 'Graded') ) { %>
+            <% if (submission && submission.status === 'Graded') { %>
+                <p><em>This assignment has been graded. Further submissions may not be considered unless permitted by your teacher.</em></p>
+            <% } else { %>
+                <form action="/lms/student/assignments/<%= assignment._id %>/submit" method="POST" enctype="multipart/form-data" class="submission-form">
+                    <div>
+                        <label for="submissionFile">Upload File (Optional):</label>
+                        <input type="file" id="submissionFile" name="submissionFile">
+                        <small>Max file size: 5MB. Allowed types: PDF, DOC, DOCX, TXT, ZIP.</small> <%# This needs backend validation %>
+                    </div>
+                    <div>
+                        <label for="submissionContent">Or Enter Text Content (Optional):</label>
+                        <textarea id="submissionContent" name="submissionContent" rows="8" placeholder="Type your submission here..."><%= submission && submission.content ? submission.content : '' %></textarea>
+                    </div>
+                    <button type="submit" class="btn"><%= submission ? 'Update Submission' : 'Submit Assignment' %></button>
+                </form>
+            <% } %>
+        <% } else { %>
+            <p class="past-due-message">The due date for this assignment has passed and submissions are no longer accepted.</p>
+        <% } %>
+    </div>
+</div>
+
+<style>
+    .assignment-view-container { padding: 20px; }
+    .assignment-header {
+        border-bottom: 2px solid var(--gold);
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+    }
+    .assignment-header h1 { color: var(--navy); margin-top: 0; }
+    .course-link a { color: var(--accent-blue); text-decoration: none; }
+    .course-link a:hover { text-decoration: underline; }
+
+    .due-date-info { font-size: 1.1em; margin-bottom: 5px !important; }
+    .past-due-deadline { color: #c0392b; background-color: #ffebee; padding: 5px; border-radius: 4px; }
+    .due-very-soon { color: #d35400; background-color: #fff3e0; padding: 5px; border-radius: 4px;}
+    .due-soon-deadline { color: #f39c12; background-color: #fff9c4; padding: 5px; border-radius: 4px;}
+
+    .section {
+        background-color: var(--light-gray);
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border-left: 5px solid var(--navy);
+    }
+    .section h2 {
+        color: var(--navy);
+        margin-top: 0;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+
+    .submission-status p { margin: 5px 0; }
+    .status-submitted, .status-resubmitted { color: #27ae60; font-weight: bold; }
+    .status-late { color: #e74c3c; font-weight: bold; }
+    .status-graded { color: var(--navy); font-weight: bold; }
+
+    .submitted-text-content, .feedback-content {
+        background-color: var(--white);
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        max-height: 200px;
+        overflow-y: auto;
+    }
+    .grade-details {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px dashed #ccc;
+    }
+    .grade-details h3 { color: var(--navy); font-size: 1.2em; }
+
+    .submission-form div { margin-bottom: 15px; }
+    .submission-form label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .submission-form input[type="file"], .submission-form textarea { width: 100%; }
+    .submission-form small { display: block; margin-top: 5px; color: #777; }
+
+    .past-due-message {
+        color: #c0392b;
+        font-weight: bold;
+        background-color: #fdd;
+        padding: 10px;
+        border-radius: 4px;
+        text-align: center;
+    }
+</style>
+
+<%- include('../../partials/footer') %>

@@ -1,0 +1,85 @@
+<%- include('../../partials/header') %>
+
+<div class="assignment-submissions-container">
+    <div class="page-header">
+        <h1>Submissions for: <%= assignment.title %></h1>
+        <p>Course: <a href="/lms/teacher/courses/<%= assignment.course._id %>"><%= assignment.course.courseName %></a></p>
+        <a href="/lms/teacher/courses/<%= assignment.course._id %>" class="btn btn-secondary btn-small">Back to Manage Course</a>
+    </div>
+
+    <% if (req.query.graded === 'true') { %>
+        <div class="alert alert-success">Grade saved successfully!</div>
+    <% } %>
+
+    <% if (submissions && submissions.length > 0) { %>
+        <table class="submissions-table">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Student ID</th>
+                    <th>Submitted At</th>
+                    <th>Status</th>
+                    <th>Grade</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% submissions.forEach(submission => { %>
+                    <tr>
+                        <td><%= submission.student.fullName || submission.student.username %></td>
+                        <td><%= submission.student.studentDetails && submission.student.studentDetails.studentId ? submission.student.studentDetails.studentId : 'N/A' %></td>
+                        <td><%= new Date(submission.submittedAt).toLocaleString() %></td>
+                        <td><span class="status-<%= submission.status.toLowerCase() %>"><%= submission.status %></span></td>
+                        <td><%= typeof submission.grade !== 'undefined' ? `${submission.grade} / ${assignment.totalMarks}` : 'Not Graded' %></td>
+                        <td>
+                            <a href="/lms/teacher/submissions/<%= submission._id %>" class="btn btn-small">
+                                <%= typeof submission.grade !== 'undefined' ? 'View/Edit Grade' : 'Grade Submission' %>
+                            </a>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <div class="alert alert-info">No submissions yet for this assignment.</div>
+    <% } %>
+</div>
+
+<style>
+    .assignment-submissions-container { padding: 20px; }
+    .page-header {
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+    }
+    .page-header h1 { color: var(--navy); margin: 0 0 5px 0; }
+    .page-header p { margin: 0 0 10px 0; font-size: 1.1em; }
+    .page-header p a { color: var(--accent-blue); }
+
+    .submissions-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    .submissions-table th, .submissions-table td {
+        border: 1px solid #ddd;
+        padding: 10px 12px;
+        text-align: left;
+        font-size: 0.95em;
+    }
+    .submissions-table th {
+        background-color: var(--navy);
+        color: var(--white);
+    }
+    .submissions-table tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    .submissions-table tbody tr:hover {
+        background-color: #f1f1f1;
+    }
+    .status-submitted, .status-resubmitted { color: #27ae60; font-weight: bold; }
+    .status-late { color: #e74c3c; font-weight: bold; }
+    .status-graded { color: var(--navy); font-weight: bold; }
+</style>
+
+<%- include('../../partials/footer') %>

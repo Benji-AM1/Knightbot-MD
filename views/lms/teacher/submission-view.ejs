@@ -1,0 +1,121 @@
+<%- include('../../partials/header') %>
+
+<div class="submission-view-container">
+    <div class="page-header">
+        <h1>Grade Submission</h1>
+        <p><strong>Assignment:</strong> <%= submission.assignment.title %></p>
+        <p><strong>Student:</strong> <%= submission.student.fullName || submission.student.username %> (<%= submission.student.email %>)</p>
+        <a href="/lms/teacher/assignments/<%= submission.assignment._id %>/submissions" class="btn btn-secondary btn-small">Back to All Submissions</a>
+    </div>
+
+    <div class="submission-content-area widget">
+        <h2>Student's Submission</h2>
+        <p><strong>Submitted At:</strong> <%= new Date(submission.submittedAt).toLocaleString() %></p>
+        <p><strong>Status:</strong> <span class="status-<%= submission.status.toLowerCase() %>"><%= submission.status %></span></p>
+
+        <% if (submission.fileUrl) { %>
+            <p><strong>Submitted File:</strong> <a href="<%= submission.fileUrl %>" class="btn btn-small" download target="_blank">Download File</a></p>
+            <!-- Consider an embedded viewer for certain file types (PDF, images) if feasible -->
+            <%
+            const fileExt = submission.fileUrl.split('.').pop().toLowerCase();
+            const imageExts = ['png', 'jpg', 'jpeg', 'gif'];
+            if (imageExts.includes(fileExt)) {
+            %>
+                <div class="file-preview image-preview">
+                    <img src="<%= submission.fileUrl %>" alt="Submission Preview">
+                </div>
+            <% } else if (fileExt === 'pdf') { %>
+                 <div class="file-preview pdf-preview">
+                    <iframe src="<%= submission.fileUrl %>" width="100%" height="500px" title="PDF Preview"></iframe>
+                    <p><small>If preview doesn't load, please download the file.</small></p>
+                </div>
+            <% } %>
+        <% } %>
+
+        <% if (submission.content) { %>
+            <p><strong>Submitted Text Content:</strong></p>
+            <pre class="text-submission-display"><%= submission.content %></pre>
+        <% } %>
+
+        <% if (!submission.fileUrl && !submission.content) { %>
+            <p><em>No file uploaded and no text content submitted.</em></p>
+        <% } %>
+    </div>
+
+    <div class="grading-form-area widget">
+        <h2>Grade and Feedback</h2>
+        <form action="/lms/teacher/submissions/<%= submission._id %>/grade" method="POST">
+            <div class="form-group">
+                <label for="grade">Grade (Out of <%= submission.assignment.totalMarks %>):</label>
+                <input type="number" id="grade" name="grade" class="form-control"
+                       value="<%= typeof submission.grade !== 'undefined' ? submission.grade : '' %>"
+                       min="0" max="<%= submission.assignment.totalMarks %>" step="0.1" required>
+            </div>
+            <div class="form-group">
+                <label for="teacherFeedback">Feedback:</label>
+                <textarea id="teacherFeedback" name="teacherFeedback" class="form-control" rows="6"
+                          placeholder="Provide constructive feedback to the student..."><%= submission.teacherFeedback || '' %></textarea>
+            </div>
+            <button type="submit" class="btn">Save Grade & Feedback</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .submission-view-container { padding: 20px; }
+    .page-header {
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+    }
+    .page-header h1 { color: var(--navy); margin: 0 0 5px 0; }
+    .page-header p { margin: 0 0 5px 0; font-size: 1.0em; }
+
+    .widget {
+        background-color: var(--light-gray);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        margin-bottom: 25px;
+    }
+    .widget h2 {
+        color: var(--navy);
+        margin-top: 0;
+        font-size: 1.5em;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+    .status-submitted, .status-resubmitted { color: #27ae60; font-weight: bold; }
+    .status-late { color: #e74c3c; font-weight: bold; }
+    .status-graded { color: var(--navy); font-weight: bold; }
+
+    .text-submission-display {
+        background-color: var(--white);
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    .file-preview { margin-top: 15px; margin-bottom:15px; border:1px solid #ddd; padding:10px; border-radius:4px;}
+    .image-preview img { max-width: 100%; height: auto; border-radius: 4px; }
+    .pdf-preview iframe { border: none; }
+
+
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--navy); }
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    textarea.form-control { min-height: 120px; }
+    input[type="number"].form-control { width: auto; max-width: 150px; } /* Smaller width for grade input */
+</style>
+
+<%- include('../../partials/footer') %>
