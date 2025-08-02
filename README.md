@@ -1,194 +1,145 @@
-# 🤖 Knight Bot
+# Sunny Valley Elementary School Website
+
+## Overview
+This is a modern, responsive, and accessible school website built with HTML5, CSS3, and JavaScript. The website is designed to serve students, parents, teachers, and the community with comprehensive information and easy navigation.
+
+## Features
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
+- **Accessibility**: WCAG 2.1 compliant with screen reader support and keyboard navigation
+- **Modern UI**: Clean, professional design with the school's branding
+- **Performance Optimized**: Fast loading times with optimized assets
+- **SEO Ready**: Proper meta tags and semantic HTML structure
+- **Multi-language Support**: English and Spanish language options
+- **Emergency Alerts**: System for urgent announcements
+- **Search Functionality**: Site-wide search capability
+
+## Pages Included
+- **Homepage**: Welcome banner, mission statement, quick links, news, and events
+- **About Us**: School information, leadership team, and virtual tour
+- **Academics**: Programs, curriculum, and educational resources  
+- **Admissions**: Application process, forms, and requirements
+- **News & Events**: Latest updates and interactive calendar
+- **Resources**: Parent portal, forms, and educational links
+- **Contact**: Information, map, contact form, and social media
+
+## Technical Features
+- **Hero Slider**: Interactive image carousel with accessibility features
+- **Mobile Navigation**: Hamburger menu with smooth animations
+- **Search System**: Client-side search with highlighting
+- **Language Toggle**: Easy switching between English and Spanish
+- **Emergency Banner**: Dismissible alert system
+- **Form Validation**: Enhanced form handling with error messages
+- **Smooth Scrolling**: Improved navigation experience
+- **Lazy Loading**: Performance optimization for images
+
+## Accessibility Features
+- Skip links for keyboard navigation
+- ARIA labels and descriptions
+- High contrast mode support
+- Reduced motion preferences
+- Screen reader announcements
+- Focus management and trapping
+- Keyboard shortcuts (Alt+M, Alt+N, Alt+S)
+- Touch-friendly interactive elements
+
+## File Structure
+```
+/
+├── index.html              # Homepage
+├── about.html              # About Us page
+├── academics.html          # Academics page
+├── admissions.html         # Admissions page
+├── news-events.html        # News & Events page
+├── resources.html          # Resources page
+├── contact.html            # Contact page
+├── assets/
+│   ├── css/
+│   │   ├── main.css        # Main stylesheet
+│   │   └── responsive.css  # Responsive design
+│   ├── js/
+│   │   ├── main.js         # Main functionality
+│   │   └── accessibility.js # Accessibility features
+│   └── images/
+│       ├── school-logo.png
+│       ├── hero-1.jpg
+│       ├── hero-2.jpg
+│       ├── hero-3.jpg
+│       ├── mission-image.jpg
+│       ├── news-1.jpg
+│       ├── news-2.jpg
+│       └── news-3.jpg
+```
+
+## Browser Support
+- Chrome 60+
+- Firefox 55+
+- Safari 12+
+- Edge 79+
+- iOS Safari 12+
+- Android Chrome 60+
+
+## Getting Started
+1. Upload all files to your web server
+2. Update image paths and content as needed
+3. Customize colors and branding in CSS variables
+4. Test accessibility with screen readers
+5. Configure analytics tracking ID
+
+## Customization
+The website uses CSS custom properties (variables) for easy customization:
+- Primary color: #2c5aa0 (blue)
+- Secondary color: #f39c12 (orange)
+- Accent color: #27ae60 (green)
+
+## Performance
+- Optimized CSS and JavaScript
+- Compressed images recommended
+- Lazy loading for non-critical images
+- Minimal external dependencies
+
+## SEO Features
+- Semantic HTML structure
+- Meta descriptions and keywords
+- Open Graph tags for social sharing
+- Structured data ready
+- Fast loading speeds
+- Mobile-friendly design
+
+## Content Management
+The website is designed to be easily updatable:
+- News articles can be added to the homepage
+- Events can be updated in the events section
+- Emergency alerts can be triggered via JavaScript
+- Hero slider content is easily modifiable
+
+## Keyboard Shortcuts
+- **Alt + M**: Jump to main content
+- **Alt + N**: Jump to navigation
+- **Alt + S**: Jump to search
+- **Escape**: Close any open dropdowns/modals
+- **Arrow Keys**: Navigate through menu items and slider
+
+## Emergency Alert System
+Use the following JavaScript to display emergency alerts:
+```javascript
+SchoolWebsite.showEmergencyAlert('School closed due to weather', 'error');
+```
+
+## Language Support
+The website includes infrastructure for English/Spanish content. To add translations:
+1. Create translated content files
+2. Update the language selector functionality
+3. Implement content switching logic
+
+## Image Requirements
+- **School Logo**: 200x200px PNG with transparent background
+- **Hero Images**: 1920x600px JPEG, optimized for web
+- **News Images**: 400x200px JPEG
+- **Mission Image**: 600x400px JPEG
+
+## Support
+For questions or support, refer to the documentation in each file or contact the development team.
+
+## License
+This website template is provided for educational use by Sunny Valley Elementary School.
 
-This is a WhatsApp bot built using the Baileys library for group management, including features like tagging all members, muting/unmuting, and many more. It's designed to help admins efficiently manage WhatsApp groups.
-
-<div align="center"> 
-  <a href="https://git.io/typing-svg"> 
-    <img src="https://readme-typing-svg.demolab.com?font=Ribeye&size=50&pause=1000&color=33ff00&center=true&width=910&height=100&lines=Knight-Bot;Multi+Device+Whatsapp+Bot;Coded+By+Professor" alt="Typing SVG" />
-  </a> 
-</div> 
-
-<div align="center"> 
-  <a href="https://youtube.com/@mr_unique_hacker"> 
-    <img src="https://github.com/mruniquehacker/Knightbot-MD/blob/main/assets/bot_image.jpg" alt="Knight Bot" height="300"> 
-  </a> 
-</div>
-
----
-
-## 🚀 Steps to Deploy
-
-### Step 1: Fork the Repository
-
-Click the button below to fork the Knight Bot repository to your GitHub account:
-
-<div align="center">
-  <a href="https://github.com/mruniquehacker/Knightbot-MD/fork">
-    <img src="https://img.shields.io/badge/Fork-Repository-blue?style=for-the-badge" alt="Fork the repository"/>
-  </a>
-</div>
-
----
-
-### Step 2: Get Pair Code
-
-Deploy the bot and easily connect it to your WhatsApp account by pair code. Click the button below to deploy the bot on Replit.
-
-<div align="center">
-  <a href="https://replit.com/@DGXeon/Xeon-PairCode?v=1">
-    <img src="https://img.shields.io/badge/GET%20PAIR%20CODE-Replit-success?style=for-the-badge" alt="Deploy on Replit"/>
-  </a>
-</div>
-
-<div align="center">
-  <a href="https://knight-bot-paircode.onrender.com">
-    <img src="https://img.shields.io/badge/GET%20PAIR%20CODE-Easy%20Method-ff4d4d?style=for-the-badge" alt="Generate Pair Code"/>
-  </a>
-</div>
-
-
-### After getting creds.json file, upload it to session folder
-
----
-
-### Step 3: Deploy Now
-
-For further customization and setup guidance, click the button below:
-
-<div align="center">
-  <a href="https://youtu.be/dDyiEHF8rIQ">
-    <img src="https://img.shields.io/badge/Deploy Tutorial-dc3545?style=for-the-badge&logo=youtube" alt="YouTube Link"/>
-  </a>
-  <a href="https://bot-hosting.net/?aff=1068419752923508776">
-    <img src="https://img.shields.io/badge/Deploy on Panel-28a745?style=for-the-badge" alt="Deploy on Panel"/>
-  </a>
-</div>
-
-
-### Deploy Now on Below Panel
-<div align="center">
-<a href="https://dashboard.katabump.com/auth/login#d6b7d6" target="_blank">
-  <img src="https://img.shields.io/badge/Katabump-D6B7D6?style=for-the-badge&logo=server&logoColor=black" alt="Katabump"/>
-</a>
-</div>
-
-### Join Us
-
-<div align="center">
-  <a href="https://t.me/+3QhFUZHx-nhhZmY1">
-    <img src="https://img.shields.io/badge/Join%20Telegram-0078E7?style=for-the-badge&logo=telegram&logoColor=white" alt="Join Telegram"/>
-  </a>
-  <a href="https://whatsapp.com/channel/0029Va90zAnIHphOuO8Msp3A">
-    <img src="https://img.shields.io/badge/Join%20WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Join WhatsApp"/>
-  </a>
-</div>
-
----
-
-## ⚙️ Features
-
-- **Tag all group members** with the `.tagall` command
-- **Admin restricted usage** (Only group admins can use certain commands)
-- **Games** like Tic-Tac-Toe for interactive group engagement
-- **Text-to-Speech** with `.tts`
-- **Sticker creation** with `.sticker`
-- **Anti-link detection** for group safety
-- **Warn and manage group members** with admin control
-
----
-
-## 📖 About
-
-The Knight WhatsApp Bot assists group admins by providing them with tools to efficiently manage large WhatsApp groups. The bot uses the Baileys library to interact with the WhatsApp Web API and supports multi-device features.
-
-It is lightweight and can be easily customized to add more commands as per your requirements. The bot runs in a Node.js environment and provides QR code-based authentication to link your WhatsApp account.
-
----
-
-## 🛠️ Setup & Installation
-
-### Prerequisites
-
-- Node.js installed on your system
-- Git installed (for cloning the repository)
-
-### Step-by-Step Setup
-
-1. **Clone the repository:**
-
-    ```bash
-    git clone https://github.com/mruniquehacker/Knightbot-MD.git
-    cd Knightbot-MD
-    ```
-
-2. **Install the dependencies:**
-
-    ```bash
-    npm install
-    ```
-
-3. **Run the bot:**
-
-    ```bash
-    node index.js
-    ```
-
-4. **Scan the QR code:**
-
-    Once the bot starts, a QR code will appear in the terminal. Scan this QR code using the Linked Devices feature in WhatsApp to connect your WhatsApp account with the bot.
-
----
-
-
-## 📄 License
-
-This project is licensed under the [MIT License](https://opensource.org/licenses/MIT) - see the [LICENSE](https://github.com/mruniquehacker/Knightbot-MD/blob/main/LICENSE) file for details.
-
----
-
-## 🙌 Contributions
-
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/mruniquehacker/Knightbot-MD/issues).
-
----
-
-## 🌟 Show your support
-
-If you like this project, please give it a [⭐️ star on GitHub](https://github.com/mruniquehacker/Knightbot)!
-
-
-## Credits
-
-- [Professor](https://github.com/mruniquehacker)
-- [Baileys](https://github.com/adiwajshing/Baileys)
-- [TechGod143](https://github.com/TechGod143) for pair code
-- [Dgxeon](https://github.com/Dgxeon) for pair code
-
----
-
-## ⚠️ Important Warning
-
-**Note:** This bot is created for educational purposes only. This is NOT an official WhatsApp bot. Using this bot may lead to your WhatsApp account being banned. Use it at your own risk. The developers will not be responsible for any consequences or account bans that may occur while using this bot.
-
-## 📝 Legal
-
-- This project is not affiliated with, authorized, maintained, sponsored or endorsed by WhatsApp or any of its affiliates or subsidiaries.
-- This is an independent and unofficial software. Use at your own risk.
-- Do not spam people with this bot.
-- Do not use this bot to send bulk messages or for illegal purposes.
-- The developers assume no liability and are not responsible for any misuse or damage caused by this program.
-
-### License
-This project is licensed under the MIT License. However, you must:
-- Use this software in compliance with all applicable laws and regulations
-- Include original license and copyright notices
-- Credit original authors
-- Not use for spam or malicious purposes
-
-## 📜 Copyright Notice
-
-Copyright (c) 2024 Professor. All rights reserved.
-
-This project contains code from various open source projects:
-- Baileys (MIT License)
-- Other libraries as listed in package.json
