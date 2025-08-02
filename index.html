@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sunny Valley Elementary School - Excellence in Education. Providing quality education for grades K-6 in a nurturing, inclusive environment.">
+    <meta name="keywords" content="elementary school, education, K-6, students, parents, teachers, community">
+    <meta name="author" content="Sunny Valley Elementary School">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Sunny Valley Elementary School">
+    <meta property="og:description" content="Excellence in Education - Nurturing young minds for a bright future">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sunnyvalleyelementary.edu">
+    
+    <title>Sunny Valley Elementary School - Excellence in Education</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+    
+    <!-- Emergency Alert Banner -->
+    <div id="emergency-alert" class="emergency-alert" role="alert" aria-live="assertive" style="display: none;">
+        <div class="container">
+            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+            <span class="alert-text"></span>
+            <button class="alert-close" aria-label="Close alert">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="assets/images/school-logo.png" alt="Sunny Valley Elementary School Logo" class="logo">
+                    <div class="school-info">
+                        <h1 class="school-name">Sunny Valley Elementary</h1>
+                        <p class="school-motto">Excellence in Education</p>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="language-selector">
+                        <button class="lang-toggle" aria-label="Change language">
+                            <i class="fas fa-globe" aria-hidden="true"></i>
+                            <span>EN</span>
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <ul class="lang-dropdown" role="menu">
+                            <li><a href="#" role="menuitem" data-lang="en">English</a></li>
+                            <li><a href="#" role="menuitem" data-lang="es">Español</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="search-container">
+                        <form class="search-form" role="search">
+                            <label for="site-search" class="sr-only">Search the website</label>
+                            <input type="search" id="site-search" placeholder="Search..." aria-label="Search the website">
+                            <button type="submit" aria-label="Submit search">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+            
+            <ul class="nav-menu" role="menubar">
+                <li class="nav-item" role="none">
+                    <a href="index.html" class="nav-link active" role="menuitem" aria-current="page">Home</a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="about.html" class="nav-link" role="menuitem">About Us</a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="academics.html" class="nav-link" role="menuitem">Academics</a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="admissions.html" class="nav-link" role="menuitem">Admissions</a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="news-events.html" class="nav-link" role="menuitem">News & Events</a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="resources.html" class="nav-link" role="menuitem">Resources</a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="contact.html" class="nav-link" role="menuitem">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero-slider">
+                <div class="hero-slide active">
+                    <img src="assets/images/hero-1.jpg" alt="Students learning in a bright, modern classroom" class="hero-image">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <div class="container">
+                            <h2 id="hero-heading" class="hero-title">Welcome to Sunny Valley Elementary</h2>
+                            <p class="hero-subtitle">Where every child's potential is nurtured and excellence is achieved through innovative learning experiences.</p>
+                            <div class="hero-actions">
+                                <a href="admissions.html" class="btn btn-primary">Apply Now</a>
+                                <a href="about.html" class="btn btn-secondary">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-slide">
+                    <img src="assets/images/hero-2.jpg" alt="Children playing together during recess in the school playground" class="hero-image">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <div class="container">
+                            <h2 class="hero-title">Building Tomorrow's Leaders</h2>
+                            <p class="hero-subtitle">Our comprehensive programs foster creativity, critical thinking, and character development in every student.</p>
+                            <div class="hero-actions">
+                                <a href="academics.html" class="btn btn-primary">Explore Programs</a>
+                                <a href="contact.html" class="btn btn-secondary">Schedule Visit</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-slide">
+                    <img src="assets/images/hero-3.jpg" alt="Teachers collaborating with students in a science laboratory" class="hero-image">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <div class="container">
+                            <h2 class="hero-title">Excellence in Every Classroom</h2>
+                            <p class="hero-subtitle">Our dedicated faculty provides personalized attention and support to help each student reach their full potential.</p>
+                            <div class="hero-actions">
+                                <a href="news-events.html" class="btn btn-primary">Latest News</a>
+                                <a href="resources.html" class="btn btn-secondary">Parent Portal</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero Navigation -->
+            <div class="hero-nav">
+                <button class="hero-prev" aria-label="Previous slide">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button class="hero-next" aria-label="Next slide">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+            </div>
+            
+            <!-- Hero Indicators -->
+            <div class="hero-indicators">
+                <button class="indicator active" aria-label="Go to slide 1"></button>
+                <button class="indicator" aria-label="Go to slide 2"></button>
+                <button class="indicator" aria-label="Go to slide 3"></button>
+            </div>
+        </section>
+
+        <!-- Quick Links Section -->
+        <section class="quick-links" aria-labelledby="quick-links-heading">
+            <div class="container">
+                <h2 id="quick-links-heading" class="sr-only">Quick Links</h2>
+                <div class="quick-links-grid">
+                    <a href="admissions.html" class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                        </div>
+                        <h3>Admissions</h3>
+                        <p>Start your journey with us</p>
+                    </a>
+                    
+                    <a href="news-events.html" class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                        </div>
+                        <h3>School Calendar</h3>
+                        <p>Important dates & events</p>
+                    </a>
+                    
+                    <a href="resources.html" class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-user-circle" aria-hidden="true"></i>
+                        </div>
+                        <h3>Parent Portal</h3>
+                        <p>Access grades & updates</p>
+                    </a>
+                    
+                    <a href="contact.html" class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                        </div>
+                        <h3>Contact Us</h3>
+                        <p>Get in touch with us</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="mission" aria-labelledby="mission-heading">
+            <div class="container">
+                <div class="mission-content">
+                    <div class="mission-text">
+                        <h2 id="mission-heading">Our Mission</h2>
+                        <p class="mission-statement">At Sunny Valley Elementary, we are committed to providing a safe, nurturing, and inclusive learning environment where every child can thrive academically, socially, and emotionally. We believe in fostering creativity, critical thinking, and character development through innovative teaching methods and collaborative learning experiences.</p>
+                        <div class="mission-values">
+                            <div class="value-item">
+                                <i class="fas fa-heart" aria-hidden="true"></i>
+                                <h3>Care</h3>
+                                <p>We nurture every child with compassion and understanding</p>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                                <h3>Innovation</h3>
+                                <p>We embrace creative approaches to learning and teaching</p>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-users" aria-hidden="true"></i>
+                                <h3>Community</h3>
+                                <p>We build strong partnerships with families and our neighborhood</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mission-image">
+                        <img src="assets/images/mission-image.jpg" alt="Students and teachers working together in a collaborative learning environment">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News & Announcements -->
+        <section class="news-section" aria-labelledby="news-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="news-heading">Latest News & Announcements</h2>
+                    <a href="news-events.html" class="view-all-link">View All News</a>
+                </div>
+                
+                <div class="news-grid">
+                    <article class="news-card">
+                        <img src="assets/images/news-1.jpg" alt="Students presenting their science fair projects" class="news-image">
+                        <div class="news-content">
+                            <time class="news-date" datetime="2024-01-15">January 15, 2024</time>
+                            <h3 class="news-title">Annual Science Fair Success</h3>
+                            <p class="news-excerpt">Our students showcased incredible creativity and scientific thinking at this year's science fair, with projects ranging from renewable energy to space exploration.</p>
+                            <a href="news-events.html#science-fair" class="read-more">Read More</a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card">
+                        <img src="assets/images/news-2.jpg" alt="New playground equipment being installed" class="news-image">
+                        <div class="news-content">
+                            <time class="news-date" datetime="2024-01-10">January 10, 2024</time>
+                            <h3 class="news-title">New Playground Equipment Installed</h3>
+                            <p class="news-excerpt">Thanks to our wonderful PTA fundraising efforts, we've added new playground equipment that promotes physical activity and imaginative play.</p>
+                            <a href="news-events.html#playground" class="read-more">Read More</a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card">
+                        <img src="assets/images/news-3.jpg" alt="Students reading together in the library" class="news-image">
+                        <div class="news-content">
+                            <time class="news-date" datetime="2024-01-05">January 5, 2024</time>
+                            <h3 class="news-title">Reading Program Achievement</h3>
+                            <p class="news-excerpt">Congratulations to all our students who exceeded their reading goals this semester. Our literacy program continues to show outstanding results.</p>
+                            <a href="news-events.html#reading-program" class="read-more">Read More</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events -->
+        <section class="events-section" aria-labelledby="events-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="events-heading">Upcoming Events</h2>
+                    <a href="news-events.html#calendar" class="view-all-link">View Full Calendar</a>
+                </div>
+                
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-date">
+                            <span class="event-month">Jan</span>
+                            <span class="event-day">25</span>
+                        </div>
+                        <div class="event-details">
+                            <h3 class="event-title">Parent-Teacher Conferences</h3>
+                            <p class="event-info">Schedule your conference to discuss your child's progress</p>
+                            <span class="event-time">3:00 PM - 7:00 PM</span>
+                        </div>
+                    </div>
+                    
+                    <div class="event-item">
+                        <div class="event-date">
+                            <span class="event-month">Feb</span>
+                            <span class="event-day">02</span>
+                        </div>
+                        <div class="event-details">
+                            <h3 class="event-title">Winter Concert</h3>
+                            <p class="event-info">Join us for our annual winter music performance</p>
+                            <span class="event-time">7:00 PM - Auditorium</span>
+                        </div>
+                    </div>
+                    
+                    <div class="event-item">
+                        <div class="event-date">
+                            <span class="event-month">Feb</span>
+                            <span class="event-day">14</span>
+                        </div>
+                        <div class="event-details">
+                            <h3 class="event-title">Valentine's Day Celebration</h3>
+                            <p class="event-info">Classroom parties and special activities for all grades</p>
+                            <span class="event-time">2:00 PM - 3:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="cta-section" aria-labelledby="cta-heading">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 id="cta-heading">Ready to Join Our School Community?</h2>
+                    <p>Discover the difference a nurturing, excellence-focused education can make for your child. We'd love to show you around our campus and answer any questions you may have.</p>
+                    <div class="cta-actions">
+                        <a href="admissions.html" class="btn btn-primary btn-large">Start Application</a>
+                        <a href="contact.html" class="btn btn-outline btn-large">Schedule Tour</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/images/school-logo.png" alt="Sunny Valley Elementary School Logo">
+                        <div class="footer-school-info">
+                            <h3>Sunny Valley Elementary</h3>
+                            <p>Excellence in Education</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">Nurturing young minds and building tomorrow's leaders through innovative education and community partnership.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Follow us on Facebook" class="social-link">
+                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" aria-label="Follow us on Twitter" class="social-link">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" aria-label="Follow us on Instagram" class="social-link">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" aria-label="Watch our YouTube videos" class="social-link">
+                            <i class="fab fa-youtube" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="academics.html">Academic Programs</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="news-events.html">News & Events</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span>123 Education Way<br>Sunny Valley, CA 90210</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span>(555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <span>info@sunnyvalleyelementary.edu</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>School Hours</h4>
+                    <div class="school-hours">
+                        <div class="hours-item">
+                            <span class="day">Monday - Friday</span>
+                            <span class="time">8:00 AM - 3:00 PM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Office Hours</span>
+                            <span class="time">7:30 AM - 4:00 PM</span>
+                        </div>
+                    </div>
+                    <a href="resources.html" class="btn btn-small btn-outline">Parent Portal</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2024 Sunny Valley Elementary School. All rights reserved.</p>
+                    <div class="legal-links">
+                        <a href="privacy-policy.html">Privacy Policy</a>
+                        <a href="accessibility.html">Accessibility</a>
+                        <a href="terms.html">Terms of Use</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/accessibility.js"></script>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+</body>
+</html>
